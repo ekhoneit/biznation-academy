@@ -49,10 +49,19 @@ const toLocal = (iso: string) => new Date(Date.parse(iso) + 6 * 3600_000).toISOS
 function Field({ name, value, template, onChange, notify }: FieldProps) {
   if (typeof value === "string") {
     if (name.endsWith("Image")) return <ImageField name={name} value={value} onChange={onChange} notify={notify} />;
+    if (name.endsWith("Toggle")) {
+      const on = value === "on";
+      return (
+        <button type="button" role="switch" aria-checked={on} onClick={() => onChange(on ? "off" : "on")} className="flex items-center gap-3 self-start text-[15px] font-semibold text-soft">
+          <span aria-hidden="true" className={`flex h-7 w-12 flex-none rounded-full p-1 transition-colors ${on ? "bg-flame" : "bg-line-strong"}`}><span className={`size-5 rounded-full bg-white transition-transform ${on ? "translate-x-5" : ""}`} /></span>
+          {fieldLabel(name)}: {on ? "চালু" : "বন্ধ"}
+        </button>
+      );
+    }
     return (
       <label className="block text-[15px] font-semibold text-soft">{fieldLabel(name)}
         {name.endsWith("Date")
-          ? <input type="datetime-local" className="field mt-1 max-w-[280px] [color-scheme:dark]" value={toLocal(value)} onChange={(e) => e.target.value && onChange(`${e.target.value}:00+06:00`)} />
+          ? <input type="datetime-local" className="field mt-1 max-w-[280px]" value={toLocal(value)} onChange={(e) => e.target.value && onChange(`${e.target.value}:00+06:00`)} />
           : <textarea className="field mt-1 block resize-y font-normal [field-sizing:content]" rows={1} value={value} onChange={(e) => onChange(e.target.value)} />}
       </label>
     );

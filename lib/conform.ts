@@ -12,6 +12,7 @@ function text(template: string, input: unknown, key: string, strict: boolean): s
   if (/Image$/.test(key) && input && !/^\/(?!\/)[\w./-]+$/.test(input) && !/^https:\/\/res\.cloudinary\.com\/[^\s"'<>\\]+$/.test(input))
     return fail("chobi upload korte hobe");
   if (/Url$/.test(key) && input && !/^https:\/\/[^\s"'<>\\]+$/.test(input)) return fail("link https:// diye shuru hote hobe");
+  if (/Toggle$/.test(key) && input !== "on" && input !== "off") return fail("on ba off hote hobe");
   if (/Date$/.test(key) && Number.isNaN(Date.parse(input))) return fail("date thik nai");
   return input;
 }

@@ -39,6 +39,9 @@ test("content: default valid, kharap value bad", () => {
   assert.throws(() => conform(t, { photoImage: "https://evil.com/x.png" }, true));
   assert.throws(() => conform(t, { photoImage: "//evil.com/x.png" }, true));
   assert.deepEqual(conform(t, { list: [{ a: "x", evil: 1 }], more: 2 }, true), { ...t, list: [{ a: "x" }] });
+  assert.equal(conform({ aToggle: "on" }, { aToggle: "off" }, true).aToggle, "off");
+  assert.equal(conform({ aToggle: "on" }, { aToggle: "x" }).aToggle, "on");
+  assert.throws(() => conform({ aToggle: "on" }, { aToggle: "x" }, true));
   assert.deepEqual(blank(t.list[0]), { a: "" });
 });
 

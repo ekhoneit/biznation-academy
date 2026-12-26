@@ -100,7 +100,9 @@ export default async function Page() {
       <main>
         <section className={`${mid} flex flex-col items-center gap-[22px] pb-14 pt-6 text-center lp:pb-16`}>
           <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-flame bg-flame-bg px-4 py-2 text-base font-extrabold text-flame-deep lp:px-[22px] lp:text-lg"><Icon name="gift" />{c.hero.badge}</div>
-          {logo("size-36 lp:size-48", true)}
+          {c.hero.pictureToggle === "on" && (c.hero.pictureImage
+            ? <Photo src={c.hero.pictureImage} width={640} alt="" eager className="h-auto max-h-[260px] w-auto max-w-full rounded-2xl object-contain lp:max-h-[360px]" />
+            : logo("size-36 lp:size-48", true))}
           {c.hero.alert && <p className="inline-flex items-center gap-2 rounded-full border border-danger-line bg-danger-bg px-[18px] py-2 text-[17px] font-semibold text-danger-soft"><Icon name="alert" /><span><Rich text={c.hero.alert} /></span></p>}
           <h1 className="t-h1"><Rich text={c.hero.title} /></h1>
           <p className="t-lead"><Rich text={c.hero.subtitle} bold="text-strong" /></p>

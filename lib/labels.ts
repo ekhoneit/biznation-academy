@@ -15,7 +15,7 @@ const names: Record<string, string> = {
   problemsTitle: "সমস্যা অংশের শিরোনাম", problems: "সমস্যার কার্ড", iconImage: "আইকন", problem: "সমস্যা", solution: "সমাধান",
   scheduleIntro: "সময়সূচির আগের লেখা", schedule: "সময়সূচি", month: "মাস", day: "তারিখ", weekday: "বার", topic: "বিষয়", time: "সময়",
   facts: "ছোট তথ্য", freeText: "বড় ফ্রি লেখা", freeNote: "ফ্রি লেখার নিচে", buttonTop: "বাটনের উপরের ছোট লেখা", button: "বাটনের লেখা",
-  buttonNote: "বাটনের নিচের ছোট লেখা", buttonIntro: "বাটনের আগের লেখা", footnote: "নিচের নোট", photoImage: "ছবি", text: "লেখা",
+  buttonNote: "বাটনের নিচের ছোট লেখা", buttonIntro: "বাটনের আগের লেখা", footnote: "নিচের নোট", photoImage: "ছবি", pictureToggle: "Hero-র ছবি দেখাবে", pictureImage: "Hero-র ছবি (খালি রাখলে লোগো দেখাবে)", text: "লেখা",
   text2: "দ্বিতীয় লেখা", author: "কার উক্তি", eyebrow: "উপরের ছোট লেখা", leftImage: "বাম ছবি", rightImage: "ডান ছবি",
   leftTitle: "বাম শিরোনাম", leftText: "বাম লেখা", rightTitle: "ডান শিরোনাম", rightText: "ডান লেখা", leftLabel: "বাম ছোট লেখা",
   rightLabel: "ডান ছোট লেখা", boxTop: "বক্স: উপরের লেখা", boxTitle: "বক্স: শিরোনাম", boxText: "বক্স: লেখা", boxQuestion: "বক্স: প্রশ্ন",
