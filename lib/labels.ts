@@ -2,7 +2,7 @@
 export const sectionLabels: Record<string, string> = {
   seo: "Google / Facebook preview", brand: "ব্র্যান্ড ও লোগো", countdown: "কাউন্টডাউন", hero: "প্রথম অংশ (Hero)",
   quote: "উক্তি ও ছবি", how: "কীভাবে কাজ করে", redBand: "গাঢ় ব্যানার", fear: "না বদলালে কী হবে", causes: "সমস্যার আসল কারণ",
-  learn: "৩ দিনে যা শিখবেন", quiz: "প্রশ্ন বক্স", value: "কমলা বড় বক্স", goldBand: "কমলা ব্যানার", story: "গল্প",
+  learn: "৩ দিনে যা শিখবেন", quiz: "প্রশ্ন বক্স", value: "কমলা বড় বক্স", goldBand: "কমলা ব্যানার",
   mentor: "মেন্টর", fit: "কার জন্য", versus: "তুলনা (VS)", faq: "সাধারণ প্রশ্ন", offer: "ফর্ম (Checkout)",
   join: "WhatsApp পেজ", footer: "Footer", privacy: "প্রাইভেসি পলিসি", terms: "শর্তাবলি",
 };
@@ -15,7 +15,7 @@ const names: Record<string, string> = {
   problemsTitle: "সমস্যা অংশের শিরোনাম", problems: "সমস্যার কার্ড", iconImage: "আইকন", problem: "সমস্যা", solution: "সমাধান",
   scheduleIntro: "সময়সূচির আগের লেখা", schedule: "সময়সূচি", month: "মাস", day: "তারিখ", weekday: "বার", topic: "বিষয়", time: "সময়",
   facts: "ছোট তথ্য", freeText: "বড় ফ্রি লেখা", freeNote: "ফ্রি লেখার নিচে", buttonTop: "বাটনের উপরের ছোট লেখা", button: "বাটনের লেখা",
-  buttonNote: "বাটনের নিচের ছোট লেখা", buttonIntro: "বাটনের আগের লেখা", footnote: "নিচের নোট", photoImage: "ছবি", pictureToggle: "Hero-র ছবি দেখাবে", pictureImage: "Hero-র ছবি (খালি রাখলে লোগো দেখাবে)", text: "লেখা",
+  buttonNote: "বাটনের নিচের ছোট লেখা", buttonIntro: "বাটনের আগের লেখা", footnote: "নিচের নোট", photoImage: "ছবি", portraitImage: "মেন্টরের ছবি (background ছাড়া PNG ভালো)", pictureToggle: "Hero-র ছবি দেখাবে", pictureImage: "Hero-র ছবি (খালি রাখলে লোগো দেখাবে)", text: "লেখা",
   text2: "দ্বিতীয় লেখা", author: "কার উক্তি", eyebrow: "উপরের ছোট লেখা", leftImage: "বাম ছবি", rightImage: "ডান ছবি",
   leftTitle: "বাম শিরোনাম", leftText: "বাম লেখা", rightTitle: "ডান শিরোনাম", rightText: "ডান লেখা", leftLabel: "বাম ছোট লেখা",
   rightLabel: "ডান ছোট লেখা", boxTop: "বক্স: উপরের লেখা", boxTitle: "বক্স: শিরোনাম", boxText: "বক্স: লেখা", boxQuestion: "বক্স: প্রশ্ন",

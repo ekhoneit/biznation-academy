@@ -272,26 +272,10 @@ export default async function Page() {
 
         {c.goldBand.text && <div className="border-y border-flame/40 bg-flame-bg px-6 py-10 text-center"><p className="font-heading text-[clamp(22px,3vw,34px)] leading-[1.4] text-strong"><Rich text={c.goldBand.text} /></p></div>}
 
-        {hasText(c.story) && <section className={`${wide} ${pad} grid grid-cols-1 items-center gap-12 lp:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]`}>
-          <Portrait src={c.story.photoImage} alt="" glow="rgba(255,138,0,.25)" height="max-h-[420px] lp:max-h-[600px]" />
-          <div>
-            <p className="t-eyebrow"><Rich text={c.story.eyebrow} /></p>
-            <h2 className="t-h2 mb-6 mt-1.5"><Rich text={c.story.title} /></h2>
-            <div className="mb-6 grid grid-cols-3 gap-3">
-              {c.story.stats.filter(hasText).map((s, i) => <div key={i} className="rounded-2xl border border-line bg-page-card p-4 text-center"><div className={`font-heading text-[clamp(26px,3vw,36px)] leading-none ${i === 2 ? "text-alert" : "text-flame-deep"}`}><Rich text={s.value} /></div><div className="text-soft"><Rich text={s.label} /></div></div>)}
-            </div>
-            <p className="mb-4 text-soft"><Rich text={c.story.text} bold="text-strong" /></p>
-            {hasText([c.story.fromText, c.story.toText]) && <div className="my-5 flex flex-wrap items-center gap-3 font-heading text-[22px] lp:text-[24px]"><span className="text-dim line-through decoration-alert"><Rich text={c.story.fromText} /></span>{c.story.fromText && c.story.toText && <span className="text-flame-deep">→</span>}<span className="text-flame-deep"><Rich text={c.story.toText} /></span></div>}
-            <p className="mb-4 text-soft"><Rich text={c.story.text2} bold="text-strong" /></p>
-            <p className="mb-6 text-xl font-bold"><Rich text={c.story.closing} /></p>
-            <Cta>{c.story.button}</Cta>
-          </div>
-        </section>}
-
         {hasText(c.mentor) && <section className={`border-y ${raised}`}>
           <div className={`${wide} ${pad}`}>
-            <div className="grid grid-cols-1 items-center gap-12 lp:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
-              <Photo src={c.mentor.photoImage} width={600} alt={c.mentor.name} className="h-[460px] w-full rounded-3xl border-[3px] border-flame object-cover object-top" />
+            <div className="grid grid-cols-1 items-center gap-12 lp:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
+              <Portrait src={c.mentor.portraitImage} alt={c.mentor.name} glow="rgba(255,138,0,.25)" height="max-h-[420px] lp:max-h-[600px]" />
               <div>
                 <p className="t-eyebrow"><Rich text={c.mentor.eyebrow} /></p>
                 <h2 className="t-h2 mb-2.5 mt-1.5"><Rich text={c.mentor.name} /></h2>
@@ -304,7 +288,7 @@ export default async function Page() {
                 <p className="text-xl font-bold"><Rich text={c.mentor.closing} /></p>
               </div>
             </div>
-            <div className="mt-12 grid grid-cols-1 gap-4 lp:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div className="pair mt-12 grid grid-cols-1 gap-4 lp:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
               <Photo src={c.mentor.galleryOneImage} width={680} className="h-[360px] w-full rounded-[20px] object-cover" />
               <Photo src={c.mentor.galleryTwoImage} width={680} className="h-[360px] w-full rounded-[20px] object-cover" />
             </div>
