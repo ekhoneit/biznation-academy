@@ -243,8 +243,10 @@ export default async function Page() {
           <div className={`mx-auto max-w-[1000px] px-[18px] lp:px-6 ${pad}`}>
             <p className="t-eyebrow text-center"><Rich text={c.learn.eyebrow} /></p>
             <h2 className="t-h2 mb-8 mt-2 text-center"><Rich text={c.learn.title} /></h2>
+            {/* Faka gap theke ashe, tai kono ongsho muchleo baki gula lege jay na */}
+            <div className="flex flex-col gap-10 lp:gap-12">
             {days.slice(0, 1).map(day)}
-            {hasText(c.quiz) && <div className="my-10 text-center">
+            {hasText(c.quiz) && <div className="text-center">
               <h3 className="t-h2 mb-6"><Rich text={c.quiz.title} /></h3>
               <div className="grid grid-cols-1 gap-4 lp:grid-cols-3">
                 {quiz.map((q, i) => i === quiz.length - 1 ? (
@@ -255,7 +257,7 @@ export default async function Page() {
               </div>
               <Cta className="mt-6">{c.quiz.button}</Cta>
             </div>}
-            {hasText(c.value) && <div className="mb-12 rounded-[28px] border-2 border-flame bg-page px-4 py-12 text-center lp:px-6">
+            {hasText(c.value) && <div className="rounded-[28px] border-2 border-flame bg-page px-4 py-12 text-center lp:px-6">
               <div className="text-xs font-bold tracking-[2px] text-muted lp:text-sm lp:tracking-[4px]"><Rich text={c.value.eyebrow} /></div>
               <div className="my-3 font-heading text-[clamp(36px,8vw,64px)] leading-[1.1] text-flame-deep"><Rich text={c.value.big} /></div>
               <div className="inline-block rounded-full bg-steel px-5 py-1.5 text-xl font-bold text-white"><Rich text={c.value.badge} /></div>
@@ -265,7 +267,8 @@ export default async function Page() {
               <Cta top={c.value.buttonTop}>{c.value.button}</Cta>
             </div>}
             <div className="flex flex-col gap-6">{days.slice(1).map(day)}</div>
-            <div className="mt-10 text-center"><Cta main pulse>{c.learn.button}</Cta></div>
+            <div className="text-center"><Cta main pulse>{c.learn.button}</Cta></div>
+            </div>
           </div>
         </section>}
 
