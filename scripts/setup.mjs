@@ -1,10 +1,12 @@
-// npm run setup        -> database role, .env ar admin account
+// npm run setup        -> database table, .env ar admin account
 // npm run admin:reset  -> sudhu admin email/password bodlay
+import { spawnSync } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { Writable } from "node:stream";
 import { hashPassword } from "better-auth/crypto";
+import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { SUPABASE_CA } from "../lib/supabase-ca.mjs";
 
@@ -49,8 +51,16 @@ async function setupDatabase() {
   const client = await connect(owner);
   const password = randomBytes(32).toString("hex");
   try {
-    const { rowCount } = await client.query("select 1 from pg_roles where rolname = 'academy_app'");
-    if (!rowCount) throw new Error("academy schema ekhono push hoy nai. Age migration push korun.");
+    const { rowCount } = await client.query("select 1 from pg_tables where schemaname = 'academy' and tablename = 'leads'");
+    if (!rowCount) {
+      console.log("academy schema-r table banano hocche...");
+      const cli = new URL("../node_modules/supabase/dist/supabase.js", import.meta.url);
+      const { status } = spawnSync(process.execPath, [fileURLToPath(cli), "db", "push", "--yes", `--remote=${owner}`], {
+        cwd: fileURLToPath(new URL("..", import.meta.url)), stdio: ["ignore", "ignore", "inherit"],
+        env: { ...process.env, ...(owner.includes(HOST) && { PGSSLMODE: "require" }) },
+      });
+      if (status !== 0) throw new Error("Table banano jay nai. Uporer error ta dekhun.");
+    }
     await client.query(`alter role academy_app login password '${password}'`);
   } finally { await client.end(); }
   const url = new URL(owner);
@@ -99,6 +109,8 @@ try {
   await createAdmin();
   console.log("Admin ready. Login: /ekhone-admin");
 } catch (error) {
-  console.error("\nHoy nai:", error.message);
+  const wrong = error.code === "28P01";
+  console.error("\nHoy nai:", wrong ? `Database password vul. Notun password nin: https://supabase.com/dashboard/project/${REF}/database/settings` : error.message);
+  if (wrong) console.error("Tarpor abar din: npm run setup");
   process.exitCode = 1;
 } finally { rl.close(); }

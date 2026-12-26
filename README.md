@@ -10,11 +10,7 @@ Landing page, admin panel ar API: ekta Next.js app. Database Supabase (`academy`
 
 ```sh
 npm install
-npx supabase login
-npx supabase link --project-ref yddudtexftqcmsvdonqk
-npx supabase db push --dry-run   # ki change hobe dekhun
-npx supabase db push
-npm run setup                    # .env ar admin account banay
+npm run setup                    # database password din: table, .env ar admin account banay
 npm run dev                      # http://localhost:3000
 ```
 
