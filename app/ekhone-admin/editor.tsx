@@ -61,7 +61,9 @@ function Field({ name, value, template, onChange, notify }: FieldProps) {
     return (
       <label className="block text-[15px] font-semibold text-soft">{fieldLabel(name)}
         {name.endsWith("Date")
-          ? <input type="datetime-local" className="field mt-1 max-w-[280px]" value={toLocal(value)} onChange={(e) => e.target.value && onChange(`${e.target.value}:00+06:00`)} />
+          ? <input type="datetime-local" className="field mt-1 block max-w-[280px]" value={toLocal(value)} onChange={(e) => e.target.value && onChange(`${e.target.value}:00+06:00`)} />
+          : name.endsWith("Number")
+          ? <input type="number" min={0} max={999} step={1} className="field mt-1 block max-w-[160px]" value={value} onChange={(e) => onChange(e.target.value)} />
           : <textarea className="field mt-1 block resize-y font-normal [field-sizing:content]" rows={1} value={value} onChange={(e) => onChange(e.target.value)} />}
       </label>
     );

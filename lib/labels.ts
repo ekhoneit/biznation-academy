@@ -10,7 +10,8 @@ export const sectionLabels: Record<string, string> = {
 const names: Record<string, string> = {
   title: "শিরোনাম", description: "বর্ণনা", shareImage: "শেয়ার ছবি (1200×630)", name: "নাম", logoImage: "লোগো",
   offerPrice: "এখনকার দাম", regularPrice: "আগের দাম (কাটা; খালি রাখলে দেখাবে না)", stickyNote: "মোবাইল নিচের বার: লেখা",
-  stickyButton: "মোবাইল নিচের বার: বাটন", headerButton: "উপরের বাটন", deadlineDate: "শেষ সময় (বাংলাদেশ সময়)",
+  stickyButton: "মোবাইল নিচের বার: বাটন", headerButton: "উপরের বাটন", visitorToggle: "প্রত্যেক ভিজিটরের আলাদা কাউন্টডাউন", hoursNumber: "শুরু: কত ঘণ্টা", minutesNumber: "শুরু: কত মিনিট (সেকেন্ড random)",
+  extraMinutesNumber: "শেষ হলে অতিরিক্ত কত মিনিট (০ দিলে দেখাবে না)", extraText: "অতিরিক্ত সময়ের লেখা", deadlineDate: "শেষ তারিখ (উপরের সুইচ বন্ধ থাকলে চলবে)",
   beforeText: "শেষ হওয়ার আগে লেখা", afterText: "শেষ হওয়ার পরে লেখা", badge: "ব্যাজ", alert: "সতর্ক লেখা", subtitle: "উপশিরোনাম",
   problemsTitle: "সমস্যা অংশের শিরোনাম", problems: "সমস্যার কার্ড", iconImage: "আইকন", problem: "সমস্যা", solution: "সমাধান",
   scheduleIntro: "সময়সূচির আগের লেখা", schedule: "সময়সূচি", month: "মাস", day: "তারিখ", weekday: "বার", topic: "বিষয়", time: "সময়",

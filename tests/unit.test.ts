@@ -5,6 +5,7 @@ import { checkPass, createPass, decrypt, encrypt } from "../lib/crypto.ts";
 import { defaultContent } from "../lib/default-content.ts";
 import { lastGood } from "../lib/last-good.ts";
 import { csvCell, leadSchema, normalizePhone } from "../lib/lead.ts";
+import { extraLeft, split } from "../lib/timer.ts";
 import { sectionLabels } from "../lib/labels.ts";
 
 test("phone-er shob format ek hoy", () => {
@@ -46,6 +47,15 @@ test("content: default valid, kharap value bad", () => {
   assert.equal(hasText({ photoImage: "/x.svg", aToggle: "on", list: [{ a: " " }] }), false);
   assert.equal(hasText({ list: [{ a: "" }, { a: "x" }] }), true);
   assert.deepEqual(blank(t.list[0]), { a: "" });
+});
+
+test("countdown: bhag ar loop thik", () => {
+  assert.deepEqual(split(5 * 3600 + 55 * 60 + 7, false), [5, 55, 7]);
+  assert.deepEqual(split(90_061, true), [1, 1, 1, 1]);
+  assert.deepEqual([0, 1, 600, 601, 602].map((s) => extraLeft(s, 600)), [600, 599, 0, 600, 599]);
+  assert.equal(extraLeft(5, 0), null);
+  assert.throws(() => conform({ hoursNumber: "5" }, { hoursNumber: "-1" }, true));
+  assert.equal(conform({ hoursNumber: "5" }, { hoursNumber: "" }).hoursNumber, "5");
 });
 
 test("CSV formula cholbe na", () => {

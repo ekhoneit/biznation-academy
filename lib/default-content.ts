@@ -15,9 +15,14 @@ export const defaultContent = {
     headerButton: "ফ্রিতে জয়েন করুন",
   },
   countdown: {
+    visitorToggle: "on",
+    hoursNumber: "5",
+    minutesNumber: "55",
+    extraMinutesNumber: "10",
     deadlineDate: "2026-12-31T23:59:00+06:00",
     beforeText: "ফ্রি রেজিস্ট্রেশন শেষ হতে বাকি",
     afterText: "রেজিস্ট্রেশনের নির্ধারিত সময় শেষ হয়েছে",
+    extraText: "আপনার জন্য অতিরিক্ত আরও ১০ মিনিট",
   },
   hero: {
     pictureToggle: "on",

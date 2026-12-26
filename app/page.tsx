@@ -67,7 +67,6 @@ function Portrait({ src, glow, height, alt }: { src: string; glow: string; heigh
 export default async function Page() {
   await connection();
   const c = await getContent();
-  const clock = { deadline: c.countdown.deadlineDate, before: c.countdown.beforeText, after: c.countdown.afterText };
   const logo = (className: string, eager = false) => <Photo src={c.brand.logoImage} width={192} alt={c.brand.name} eager={eager} className={`object-contain ${className}`} />;
 
   const days = c.learn.days.filter(hasText), quiz = c.quiz.items.filter(hasText);
@@ -121,7 +120,7 @@ export default async function Page() {
   return (
     <>
       <div className="no-gaps sticky top-0 z-50 flex items-center justify-center gap-x-3.5 overflow-hidden whitespace-nowrap bg-slate-gradient px-3 py-[5px] text-center text-sm font-semibold leading-[1.4] text-white">
-        <CountdownBar {...clock} />
+        <CountdownBar clock={c.countdown} />
       </div>
       <header className={`${wide} flex items-center justify-between gap-4 py-1.5`}>
         {logo("size-16", true)}
@@ -168,7 +167,7 @@ export default async function Page() {
             <span className="font-heading text-[clamp(40px,5vw,52px)] leading-none text-flame-deep"><Rich text={c.hero.freeText} /></span>
           </div>}
           <p className="-mt-2.5 text-[17px] text-soft"><Rich text={c.hero.freeNote} bold="text-strong" /></p>
-          <Countdown {...clock} box="w-[68px] border border-flame-line py-2" />
+          <Countdown clock={c.countdown} box="w-[68px] border border-flame-line py-2" />
           <Cta main pulse top={c.hero.buttonTop} note={c.hero.buttonNote}>{c.hero.button}</Cta>
           <p className="-mt-2 text-sm text-muted"><Rich text={c.hero.footnote} /></p>
         </section>
@@ -339,7 +338,7 @@ export default async function Page() {
             <div className="mb-4 flex items-center gap-4">{logo("size-[84px] rounded-xl")}<div><div className="font-heading text-[22px] leading-[1.25]"><Rich text={c.offer.cardTitle} /></div><div className="text-[15px] text-muted"><Rich text={c.offer.cardNote} /></div></div></div>
             {hasText([c.offer.cardItem, c.brand.regularPrice]) && <div className="flex justify-between gap-3 border-y border-line py-4"><span><Rich text={c.offer.cardItem} /></span>{c.brand.regularPrice && <s className="whitespace-nowrap text-dim"><Rich text={c.brand.regularPrice} /></s>}</div>}
             <div className="mb-2 mt-5 text-center"><div className="text-muted"><Rich text={c.offer.giftNote} /></div><div className="font-heading text-[56px] leading-[1.05] text-flame-deep"><Rich text={c.brand.offerPrice} /></div></div>
-            <div id="offer" className="mb-5 mt-3 scroll-mt-14"><Countdown {...clock} box="w-[72px] py-2.5" /></div>
+            <div id="offer" className="mb-5 mt-3 scroll-mt-14"><Countdown clock={c.countdown} box="w-[72px] py-2.5" /></div>
             <JoinForm text={c.offer} />
             {c.offer.safeNote && <p className="mt-3.5 flex items-center justify-center gap-2 text-center text-[15px] text-soft"><Icon name="lock" className="text-flame-deep" /><Rich text={c.offer.safeNote} /></p>}
           </div>

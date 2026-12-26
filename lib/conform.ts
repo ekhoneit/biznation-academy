@@ -8,11 +8,12 @@ function text(template: string, input: unknown, key: string, strict: boolean): s
     return template;
   };
   if (typeof input !== "string") return fail("text lagbe");
-  if (!input.trim() && !/(Date|Toggle)$/.test(key)) return ""; // shudhu space = khali
+  if (!input.trim() && !/(Date|Toggle|Number)$/.test(key)) return ""; // shudhu space = khali
   if (input.length > 20_000) return fail("text onek boro");
   if (/Image$/.test(key) && input && !/^\/(?!\/)[\w./-]+$/.test(input) && !/^https:\/\/res\.cloudinary\.com\/[^\s"'<>\\]+$/.test(input))
     return fail("chobi upload korte hobe");
   if (/Url$/.test(key) && input && !/^https:\/\/[^\s"'<>\\]+$/.test(input)) return fail("link https:// diye shuru hote hobe");
+  if (/Number$/.test(key) && !/^\d{1,3}$/.test(input)) return fail("0 theke 999 er moddhe number lagbe");
   if (/Toggle$/.test(key) && input !== "on" && input !== "off") return fail("on ba off hote hobe");
   if (/Date$/.test(key) && Number.isNaN(Date.parse(input))) return fail("date thik nai");
   return input;
