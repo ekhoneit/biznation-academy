@@ -42,7 +42,7 @@ export function Login() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
-      <form onSubmit={submit} className="flex w-full max-w-[400px] flex-col gap-4 rounded-2xl border border-line bg-ink-card p-6">
+      <form onSubmit={submit} className="flex w-full max-w-[400px] flex-col gap-4 rounded-2xl border border-line bg-page-card p-6">
         <h1 className="font-heading text-[26px]">অ্যাডমিন লগইন</h1>
         {step === "password" ? (
           <>
@@ -53,7 +53,7 @@ export function Login() {
           <label key="code" className="text-[15px]">Authenticator অ্যাপের কোড (অথবা backup code)<input className="field mt-1" name="code" autoComplete="one-time-code" autoFocus required /></label>
         )}
         {error && <p role="alert" className="text-[15px] text-alert">{error}</p>}
-        <button className="gold-btn" disabled={busy}>{busy ? "অপেক্ষা করুন…" : "লগইন"}</button>
+        <button className="main-btn" disabled={busy}>{busy ? "অপেক্ষা করুন…" : "লগইন"}</button>
       </form>
     </main>
   );

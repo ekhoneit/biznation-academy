@@ -1,4 +1,4 @@
-// Admin panel theke save korar age ei text gula dekhay. *sonali*  ~lal~  **bold**
+// Admin panel theke save korar age ei text gula dekhay. *komola*  ~lal~  **bold**
 export const defaultContent = {
   seo: {
     title: "বিজনেস গ্রোথ চ্যালেঞ্জ | বিজনেশন একাডেমি",
@@ -7,7 +7,7 @@ export const defaultContent = {
   },
   brand: {
     name: "বিজনেস গ্রোথ চ্যালেঞ্জ",
-    logoImage: "/images/logo.svg",
+    logoImage: "/images/logo.webp",
     offerPrice: "ফ্রি",
     regularPrice: "",
     stickyNote: "সীমিত সময়ের ফ্রি রেজিস্ট্রেশন",

@@ -1,5 +1,7 @@
 /** Cloudinary hole browser onujayi format (AVIF/WebP) ar thik size-er chobi ane. */
 export function photoUrl(src: string, width: number) {
+  // Database-e purono placeholder logo save thakle notun logo dekhay
+  if (src === "/images/logo.svg") return "/images/logo.webp";
   return src.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/, `$1f_auto,q_auto,c_limit,w_${width}/`);
 }
 

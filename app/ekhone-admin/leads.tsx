@@ -65,7 +65,7 @@ export function Leads({ initial, notify, active }: { initial: LeadPage; notify: 
       {data.leads.length === 0 ? <p className="rounded-xl border border-line p-8 text-center text-muted">{search ? "কিছু পাওয়া যায়নি" : "এখনো কোনো lead আসেনি"}</p> : (
         <div className="overflow-x-auto rounded-xl border border-line">
           <table className="w-full min-w-[820px] text-left text-[15px]">
-            <thead className="bg-ink-card text-muted"><tr>{["নাম", "ফোন", "ইমেইল", "সাবমিট", "প্রথম সাবমিট", "যোগাযোগ", ""].map((h, i) => <th key={i} className="px-4 py-2.5 font-semibold">{h}</th>)}</tr></thead>
+            <thead className="bg-page-card text-muted"><tr>{["নাম", "ফোন", "ইমেইল", "সাবমিট", "প্রথম সাবমিট", "যোগাযোগ", ""].map((h, i) => <th key={i} className="px-4 py-2.5 font-semibold">{h}</th>)}</tr></thead>
             <tbody>
               {data.leads.map((lead) => (
                 <tr key={lead.id} className="border-t border-line">
@@ -74,7 +74,7 @@ export function Leads({ initial, notify, active }: { initial: LeadPage; notify: 
                   <td className="px-4 py-2.5 text-soft">{lead.email}</td>
                   <td className="px-4 py-2.5" title={`শেষ সাবমিট: ${time(lead.last_submitted_at)}`}>{lead.submit_count} বার</td>
                   <td className="whitespace-nowrap px-4 py-2.5 text-muted">{time(lead.created_at)}</td>
-                  <td className="px-4 py-2.5"><label className="flex items-center gap-2"><input type="checkbox" className="size-5 accent-[#d4af37]" checked={lead.contacted} onChange={() => toggle(lead)} aria-label={`${lead.name}: যোগাযোগ করা হয়েছে`} />{lead.contacted ? "হয়েছে" : ""}</label></td>
+                  <td className="px-4 py-2.5"><label className="flex items-center gap-2"><input type="checkbox" className="size-5 accent-flame" checked={lead.contacted} onChange={() => toggle(lead)} aria-label={`${lead.name}: যোগাযোগ করা হয়েছে`} />{lead.contacted ? "হয়েছে" : ""}</label></td>
                   <td className="px-4 py-2.5"><button className="text-alert hover:underline" onClick={() => remove(lead)}>মুছুন</button></td>
                 </tr>
               ))}

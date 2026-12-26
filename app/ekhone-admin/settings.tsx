@@ -20,14 +20,14 @@ export function Settings({ initial, notify, onSaved }: { initial: SettingsView; 
     } catch (error) { notify(message(error), true); }
     setBusy(false);
   }
-  const box = "flex flex-col gap-4 rounded-2xl border border-line bg-ink-card p-5";
+  const box = "flex flex-col gap-4 rounded-2xl border border-line bg-page-card p-5";
   return (
     <div className="grid max-w-[900px] grid-cols-1 gap-5">
       <form onSubmit={submit} className={box}>
         <h2 className="font-heading text-[20px]">WhatsApp গ্রুপ</h2>
         <label className="text-[15px]">গ্রুপের লিংক<input className="field mt-1" name="whatsappUrl" type="url" placeholder="https://chat.whatsapp.com/..." defaultValue={view.whatsappUrl} required /></label>
         <p className="text-[15px] text-muted">শুধু ফর্ম সাবমিট করলেই customer এই লিংক পাবে।</p>
-        <button className="gold-btn self-start" disabled={busy}>সেভ করুন</button>
+        <button className="main-btn self-start" disabled={busy}>সেভ করুন</button>
       </form>
     </div>
   );

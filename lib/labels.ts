@@ -1,8 +1,8 @@
 /** Admin editor-e field-er bangla nam. Na thakle key-tai dekhay. */
 export const sectionLabels: Record<string, string> = {
   seo: "Google / Facebook preview", brand: "ব্র্যান্ড ও লোগো", countdown: "কাউন্টডাউন", hero: "প্রথম অংশ (Hero)",
-  quote: "উক্তি ও ছবি", how: "কীভাবে কাজ করে", redBand: "লাল ব্যানার", fear: "না বদলালে কী হবে", causes: "সমস্যার আসল কারণ",
-  learn: "৩ দিনে যা শিখবেন", quiz: "প্রশ্ন বক্স", value: "সোনালি বড় বক্স", goldBand: "সোনালি ব্যানার", story: "গল্প",
+  quote: "উক্তি ও ছবি", how: "কীভাবে কাজ করে", redBand: "গাঢ় ব্যানার", fear: "না বদলালে কী হবে", causes: "সমস্যার আসল কারণ",
+  learn: "৩ দিনে যা শিখবেন", quiz: "প্রশ্ন বক্স", value: "কমলা বড় বক্স", goldBand: "কমলা ব্যানার", story: "গল্প",
   mentor: "মেন্টর", fit: "কার জন্য", versus: "তুলনা (VS)", faq: "সাধারণ প্রশ্ন", offer: "ফর্ম (Checkout)",
   join: "WhatsApp পেজ", footer: "Footer", privacy: "প্রাইভেসি পলিসি", terms: "শর্তাবলি",
 };

@@ -19,7 +19,7 @@ export function CountdownBar({ deadline, before, after }: Props) {
     <>
       <span className="font-display">{left?.done ? after : before}</span>
       {!left?.done && (
-        <span className="rounded-md bg-ink px-2 py-px font-display font-bold text-[#E8CB79] tabular-nums">
+        <span className="rounded-md bg-navy px-2 py-px font-display font-bold text-flame-light tabular-nums">
           {left ? `${bn(left.parts[0])} দিন ${left.parts.slice(1).map(bn).join(":")}` : "-- দিন --:--:--"}
         </span>
       )}
@@ -35,8 +35,8 @@ export function Countdown({ deadline, before, after, box }: Props & { box: strin
       {!left?.done && (
         <div className="flex justify-center gap-2" role="timer" aria-live="off">
           {["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((label, i) => (
-            <div key={label} className={`rounded-xl bg-ink-card text-center ${box}`}>
-              <div className="font-heading text-[28px] leading-[1.1] text-white">{left ? bn(left.parts[i]) : "--"}</div>
+            <div key={label} className={`rounded-xl bg-page-card text-center ${box}`}>
+              <div className="font-heading text-[28px] leading-[1.1] text-strong">{left ? bn(left.parts[i]) : "--"}</div>
               <div className="text-xs text-muted">{label}</div>
             </div>
           ))}

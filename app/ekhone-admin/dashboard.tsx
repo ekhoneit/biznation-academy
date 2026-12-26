@@ -38,7 +38,7 @@ export function Dashboard(props: {
       <nav className="mb-6 flex gap-1 overflow-x-auto border-b border-line">
         {(Object.keys(tabs) as (keyof typeof tabs)[]).map((key) => (
           <button key={key} onClick={() => setTab(key)} aria-current={tab === key ? "page" : undefined}
-            className={`whitespace-nowrap border-b-2 px-4 py-2.5 font-semibold ${tab === key ? "border-gold text-gold" : "border-transparent text-muted hover:text-white"}`}>{tabs[key]}</button>
+            className={`whitespace-nowrap border-b-2 px-4 py-2.5 font-semibold ${tab === key ? "border-flame text-flame-deep" : "border-transparent text-muted hover:text-strong"}`}>{tabs[key]}</button>
         ))}
       </nav>
       {/* Tab bodlaleo unsaved lekha jeno na haray, tai shob mounted thake */}
@@ -46,7 +46,7 @@ export function Dashboard(props: {
       <div hidden={tab !== "content"}><Editor initial={props.content} initialVersion={props.version} notify={notify} /></div>
       <div hidden={tab !== "settings"}><Settings initial={props.settings} notify={notify} onSaved={() => setHasLink(true)} /></div>
       <div hidden={tab !== "security"}><Security email={props.email} enabled={props.twoFactor} notify={notify} /></div>
-      {toast && <div role="status" className={`fixed bottom-5 left-1/2 z-[70] w-max max-w-[92vw] -translate-x-1/2 rounded-xl border px-5 py-3 font-semibold ${toast.bad ? "border-alert bg-danger-bg text-danger-soft" : "border-gold bg-gold-bg text-gold"}`}>{toast.text}</div>}
+      {toast && <div role="status" className={`fixed bottom-5 left-1/2 z-[70] w-max max-w-[92vw] -translate-x-1/2 rounded-xl border px-5 py-3 font-semibold ${toast.bad ? "border-alert bg-danger-bg text-danger-soft" : "border-flame bg-flame-bg text-flame-deep"}`}>{toast.text}</div>}
     </div>
   );
 }

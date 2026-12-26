@@ -16,66 +16,72 @@
   --breakpoint-lp: 821px;
   --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Anek Bangla", "Hind Siliguri", ui-sans-serif, sans-serif;
-  --color-ink: #0a0a0b;
-  --color-ink-raised: #111113;
-  --color-ink-card: #141416;
-  --color-ink-deep: #0f0f11;
-  --color-line: #2a2a2e;
-  --color-line-strong: #3a3a40;
-  --color-gold: #d4af37;
-  --color-gold-light: #f1d78a;
-  --color-gold-line: #3a3220;
-  --color-gold-bg: #1a1407;
-  --color-brand-red: #d7141e;
-  --color-alert: #ff4d57;
-  --color-danger-soft: #ff6b73;
-  --color-danger-bg: #1c0c0e;
-  --color-danger-deep: #120708;
-  --color-muted: #a1a1aa;
-  --color-soft: #d4d4d8;
-  --color-dim: #8a8a93;
+  /* Biznation logo-r rong: komola + steel */
+  --color-page: #ffffff;
+  --color-page-raised: #f1f4f8;
+  --color-page-card: #f9fafc;
+  --color-page-deep: #f1f4f8;
+  --color-line: #dbe1e9;
+  --color-line-strong: #b4bfcc;
+  --color-flame: #ff8a00;
+  --color-flame-light: #ffb84d;
+  --color-flame-deep: #c24100;
+  --color-flame-line: #ffd3a1;
+  --color-flame-bg: #fff6eb;
+  --color-steel: #3d4c5f;
+  --color-navy: #1b2533;
+  --color-strong: #1f2a3a;
+  --color-alert: #cc1f28;
+  --color-danger-soft: #b3161f;
+  --color-danger-line: #f3b9bc;
+  --color-danger-bg: #fdeeee;
+  --color-danger-deep: #fff8f7;
+  --color-muted: #566375;
+  --color-soft: #3d4a5c;
+  --color-dim: #5f6b7d;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { background: var(--color-ink); color: #f4f4f5; font-family: var(--font-sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-  a { color: var(--color-gold); }
-  a:hover { color: var(--color-gold-light); }
+  body { background: var(--color-page); color: #2a3647; font-family: var(--font-sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: var(--color-flame-deep); }
+  a:hover { color: var(--color-strong); }
   summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--color-flame-deep); outline-offset: 2px; }
   @media (width >= 821px) { body { font-size: 18px; } }
 }
 
 @layer components {
   .font-heading { font-family: var(--font-display); font-weight: 800; }
-  .bg-gold-gradient, .btn-gold { background-image: linear-gradient(135deg, #f1d78a 0%, #d4af37 45%, #a8801f 100%); }
+  .bg-flame-gradient, .btn-main { background-image: linear-gradient(135deg, #ffc107 0%, #ff9500 45%, #ff7300 100%); }
+  .bg-slate-gradient, .btn-steel { background-image: linear-gradient(135deg, #56657a 0%, #3d4c5f 45%, #2b3747 100%); }
   .btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; transition: translate .15s, box-shadow .15s; }
   .btn:hover { translate: 0 -2px; }
-  .btn-red, .btn-red:hover { background-color: var(--color-brand-red); color: #fff; }
-  .btn-red:hover { box-shadow: 0 14px 40px #d7141e73; }
-  .btn-gold, .btn-gold:hover { color: var(--color-ink); }
-  .btn-gold:hover { box-shadow: 0 14px 40px #d4af3766; }
-  .pulse-red { animation: pulse-red 2.4s ease-in-out infinite; }
-  .t-h1, .t-h2, .t-h3 { font-family: var(--font-display); font-weight: 800; color: #fff; text-wrap: balance; }
+  .btn-main, .btn-main:hover { color: var(--color-navy); }
+  .btn-main:hover { box-shadow: 0 14px 36px #ff8a0066; }
+  .btn-steel, .btn-steel:hover { color: #fff; }
+  .btn-steel:hover { box-shadow: 0 14px 36px #3d4c5f59; }
+  .pulse-main { animation: pulse-main 2.4s ease-in-out infinite; }
+  .t-h1, .t-h2, .t-h3 { font-family: var(--font-display); font-weight: 800; color: var(--color-strong); text-wrap: balance; }
   .t-h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.2; }
   .t-h2 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.28; }
   .t-h3 { font-size: 22px; line-height: 1.35; }
-  .t-eyebrow { font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--color-gold); }
+  .t-eyebrow { font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--color-flame-deep); }
   .t-label { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--color-muted); }
   .t-lead { font-size: 19px; line-height: 1.65; color: var(--color-soft); text-wrap: pretty; }
   @media (width >= 821px) { .t-h3 { font-size: 24px; } .t-eyebrow { font-size: 17px; } .t-lead { font-size: 21px; } }
 
-  .field { width: 100%; border-radius: 10px; border: 1px solid var(--color-line-strong); background: var(--color-ink); padding: 10px 12px; color: #fff; font-size: 16px; line-height: 1.5; }
-  .field:focus { border-color: var(--color-gold); outline: none; }
+  .field { width: 100%; border-radius: 10px; border: 1px solid var(--color-line-strong); background: var(--color-page); padding: 10px 12px; color: var(--color-strong); font-size: 16px; line-height: 1.5; }
+  .field:focus { border-color: var(--color-flame); outline: none; }
   .small-btn { min-height: 40px; border-radius: 10px; border: 1px solid var(--color-line-strong); padding: 6px 14px; font-size: 15px; font-weight: 600; color: var(--color-soft); }
-  .small-btn:hover { border-color: var(--color-gold); color: #fff; }
+  .small-btn:hover { border-color: var(--color-flame); color: var(--color-strong); }
   .small-btn:disabled { opacity: .5; cursor: not-allowed; }
-  .gold-btn { min-height: 44px; border-radius: 10px; background: var(--color-gold); padding: 8px 20px; font-weight: 700; color: var(--color-ink); }
-  .gold-btn:hover { background: var(--color-gold-light); }
-  .gold-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .main-btn { min-height: 44px; border-radius: 10px; background: var(--color-flame); padding: 8px 20px; font-weight: 700; color: var(--color-navy); }
+  .main-btn:hover { background: var(--color-flame-light); }
+  .main-btn:disabled { opacity: .5; cursor: not-allowed; }
 }
 
-@keyframes pulse-red { 0%, to { box-shadow: 0 0 #d7141e8c; } 50% { box-shadow: 0 0 0 14px #d7141e00; } }
-@media (prefers-reduced-motion: reduce) { .pulse-red { animation: none; } html { scroll-behavior: auto; } }
+@keyframes pulse-main { 0%, to { box-shadow: 0 0 #ff8a008c; } 50% { box-shadow: 0 0 0 14px #ff8a0000; } }
+@media (prefers-reduced-motion: reduce) { .pulse-main { animation: none; } html { scroll-behavior: auto; } }

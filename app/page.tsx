@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const wide = "mx-auto max-w-[1200px] px-[18px] lp:px-6";
 const mid = "mx-auto max-w-[1100px] px-[18px] lp:px-6";
 const pad = "py-12 lp:py-16";
-const raised = "border-[#222225] bg-ink-raised";
-const card = "rounded-[20px] border border-line bg-ink-card";
+const raised = "border-line bg-page-raised";
+const card = "rounded-[20px] border border-line bg-page-card";
 
 const icons = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
@@ -41,11 +41,11 @@ function Icon({ name, className = "" }: { name: keyof typeof icons; className?: 
   );
 }
 
-function Cta({ children, top, note, red, pulse, className = "" }: {
-  children: ReactNode; top?: string; note?: string; red?: boolean; pulse?: boolean; className?: string;
+function Cta({ children, top, note, main, pulse, className = "" }: {
+  children: ReactNode; top?: string; note?: string; main?: boolean; pulse?: boolean; className?: string;
 }) {
   return (
-    <a href="#offer" className={`btn min-h-16 min-w-[240px] max-w-[370px] rounded-[10px] px-8 py-3 ${red ? "btn-red" : "btn-gold"} ${pulse ? "pulse-red" : ""} ${className}`}>
+    <a href="#offer" className={`btn min-h-16 min-w-[240px] max-w-[370px] rounded-[10px] px-8 py-3 ${main ? "btn-main" : "btn-steel"} ${pulse ? "pulse-main" : ""} ${className}`}>
       {top && <span className="text-xs font-bold tracking-[2px] opacity-85">{top}</span>}
       <span className="font-heading text-[18px] leading-[1.35] lp:text-[20px]">{children}</span>
       {note && <span className="text-sm leading-[1.4] opacity-90">{note}</span>}
@@ -70,82 +70,82 @@ export default async function Page() {
   const logo = (className: string, eager = false) => <Photo src={c.brand.logoImage} width={192} alt={c.brand.name} eager={eager} className={`object-contain ${className}`} />;
 
   const day = (d: (typeof c.learn.days)[number], key: number) => (
-    <div key={key} className="grid grid-cols-1 gap-6 rounded-3xl border border-line bg-ink p-5 lp:grid-cols-[130px_minmax(0,1fr)] lp:p-7">
-      <div className="self-start rounded-[18px] bg-gold-gradient p-[18px] text-center text-ink">
+    <div key={key} className="grid grid-cols-1 gap-6 rounded-3xl border border-line bg-page p-5 lp:grid-cols-[130px_minmax(0,1fr)] lp:p-7">
+      <div className="self-start rounded-[18px] bg-flame-gradient p-[18px] text-center text-navy">
         <div className="font-bold">{c.learn.dayLabel}</div>
         <div className="font-heading text-[48px] leading-none">{d.number}</div>
         <div className="text-[15px] font-semibold">{d.date}</div>
       </div>
       <div>
-        <div className="font-bold text-gold">{d.skill}</div>
+        <div className="font-bold text-flame-deep">{d.skill}</div>
         <h3 className="t-h3 mb-4 mt-1 lp:text-[26px]"><Rich text={d.title} /></h3>
         {d.points.map((point, i) => (
-          <div key={i} className="mb-2.5 flex gap-2.5 text-soft"><Icon name="check" className="mt-1 text-gold" /><span><Rich text={point} bold="text-white" /></span></div>
+          <div key={i} className="mb-2.5 flex gap-2.5 text-soft"><Icon name="check" className="mt-1 text-flame-deep" /><span><Rich text={point} bold="text-strong" /></span></div>
         ))}
-        {d.outcome && <div className="mt-3 rounded-xl border border-dashed border-gold px-4 py-3 font-bold text-gold">{d.outcome}</div>}
+        {d.outcome && <div className="mt-3 rounded-xl border border-dashed border-flame px-4 py-3 font-bold text-flame-deep">{d.outcome}</div>}
       </div>
     </div>
   );
 
   return (
     <>
-      <div className="sticky top-0 z-50 flex items-center justify-center gap-x-3.5 overflow-hidden whitespace-nowrap bg-[linear-gradient(90deg,#A8801F_0%,#E8CB79_50%,#A8801F_100%)] px-3 py-[5px] text-center text-sm font-semibold leading-[1.4] text-ink">
+      <div className="sticky top-0 z-50 flex items-center justify-center gap-x-3.5 overflow-hidden whitespace-nowrap bg-slate-gradient px-3 py-[5px] text-center text-sm font-semibold leading-[1.4] text-white">
         <CountdownBar {...clock} />
       </div>
       <header className={`${wide} flex items-center justify-between gap-4 py-1.5`}>
         {logo("size-16", true)}
-        <a href="#offer" className="btn btn-gold min-h-11 rounded-full px-5 py-2.5 text-[15px] font-bold">{c.brand.headerButton}</a>
+        <a href="#offer" className="btn btn-main min-h-11 rounded-full px-5 py-2.5 text-[15px] font-bold">{c.brand.headerButton}</a>
       </header>
 
       <main>
         <section className={`${mid} flex flex-col items-center gap-[22px] pb-14 pt-6 text-center lp:pb-16`}>
-          <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-gold bg-gold-bg px-4 py-2 text-base font-extrabold text-gold lp:px-[22px] lp:text-lg"><Icon name="gift" />{c.hero.badge}</div>
+          <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-flame bg-flame-bg px-4 py-2 text-base font-extrabold text-flame-deep lp:px-[22px] lp:text-lg"><Icon name="gift" />{c.hero.badge}</div>
           {logo("size-36 lp:size-48", true)}
-          {c.hero.alert && <p className="inline-flex items-center gap-2 rounded-full border border-[#5A1A1F] bg-danger-bg px-[18px] py-2 text-[17px] font-semibold text-danger-soft"><Icon name="alert" /><span><Rich text={c.hero.alert} /></span></p>}
+          {c.hero.alert && <p className="inline-flex items-center gap-2 rounded-full border border-danger-line bg-danger-bg px-[18px] py-2 text-[17px] font-semibold text-danger-soft"><Icon name="alert" /><span><Rich text={c.hero.alert} /></span></p>}
           <h1 className="t-h1"><Rich text={c.hero.title} /></h1>
-          <p className="t-lead"><Rich text={c.hero.subtitle} bold="text-white" /></p>
-          <h2 className="font-heading text-[22px] leading-[1.4] text-white lp:text-[24px]"><Rich text={c.hero.problemsTitle} /></h2>
+          <p className="t-lead"><Rich text={c.hero.subtitle} bold="text-strong" /></p>
+          <h2 className="font-heading text-[22px] leading-[1.4] text-strong lp:text-[24px]"><Rich text={c.hero.problemsTitle} /></h2>
           <div className="-mt-2 grid w-full max-w-[1052px] grid-cols-1 gap-4 lp:grid-cols-3">
             {c.hero.problems.map((p, i) => (
               <div key={i} className={`${card} flex flex-col items-center p-6`}>
                 <Photo src={p.iconImage} width={96} className="size-24 object-contain" />
                 <div className="t-h3 mt-3">{p.title}</div>
                 <div className="font-bold text-alert">{p.problem}</div>
-                <div className="mt-3 rounded-full border border-gold/60 bg-gold-bg px-4 py-1 text-[15px] font-bold text-gold">{p.solution}</div>
+                <div className="mt-3 rounded-full border border-flame/60 bg-flame-bg px-4 py-1 text-[15px] font-bold text-flame-deep">{p.solution}</div>
               </div>
             ))}
           </div>
           <p className="max-w-[640px] text-xl"><Rich text={c.hero.scheduleIntro} /></p>
           <div className="grid w-full max-w-[820px] grid-cols-1 gap-4 lp:grid-cols-3">
             {c.hero.schedule.map((s, i) => (
-              <div key={i} className="overflow-hidden rounded-2xl border border-gold-line bg-ink-card pb-4">
-                <div className="bg-gold-gradient py-1 text-base font-bold text-ink">{s.month}</div>
-                <div className="mt-3 font-heading text-[52px] leading-none text-white">{s.day}</div>
+              <div key={i} className="overflow-hidden rounded-2xl border border-flame-line bg-page-card pb-4">
+                <div className="bg-flame-gradient py-1 text-base font-bold text-navy">{s.month}</div>
+                <div className="mt-3 font-heading text-[52px] leading-none text-strong">{s.day}</div>
                 <div className="text-[15px] text-muted">{s.weekday}</div>
-                <div className="mt-2 font-bold text-gold">{s.topic}</div>
+                <div className="mt-2 font-bold text-flame-deep">{s.topic}</div>
                 <div className="text-[15px] text-soft">{s.time}</div>
               </div>
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-soft">
-            {c.hero.facts.map((fact, i) => <span key={i} className="inline-flex items-center gap-2"><Icon name={(["video", "user", "gift"] as const)[i % 3]} className="text-gold" />{fact}</span>)}
+            {c.hero.facts.map((fact, i) => <span key={i} className="inline-flex items-center gap-2"><Icon name={(["video", "user", "gift"] as const)[i % 3]} className="text-flame-deep" />{fact}</span>)}
           </div>
           <div className="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
             {c.brand.regularPrice && <s className="text-[22px] text-dim decoration-alert">{c.brand.regularPrice}</s>}
-            <span className="font-heading text-[clamp(40px,5vw,52px)] leading-none text-gold">{c.hero.freeText}</span>
+            <span className="font-heading text-[clamp(40px,5vw,52px)] leading-none text-flame-deep">{c.hero.freeText}</span>
           </div>
-          <p className="-mt-2.5 text-[17px] text-soft"><Rich text={c.hero.freeNote} bold="text-white" /></p>
-          <Countdown {...clock} box="w-[68px] border border-gold-line py-2" />
-          <Cta red pulse top={c.hero.buttonTop} note={c.hero.buttonNote}>{c.hero.button}</Cta>
+          <p className="-mt-2.5 text-[17px] text-soft"><Rich text={c.hero.freeNote} bold="text-strong" /></p>
+          <Countdown {...clock} box="w-[68px] border border-flame-line py-2" />
+          <Cta main pulse top={c.hero.buttonTop} note={c.hero.buttonNote}>{c.hero.button}</Cta>
           <p className="-mt-2 text-sm text-muted">{c.hero.footnote}</p>
         </section>
 
         <section className={`border-y ${raised}`}>
           <div className={`${wide} grid grid-cols-1 items-center gap-10 py-14 lp:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lp:py-16`}>
-            <div className="lp:-mb-16 lp:self-end"><Portrait src={c.quote.photoImage} alt={c.quote.author} glow="rgba(212,175,55,.28)" height="max-h-[460px] lp:max-h-[560px]" /></div>
+            <div className="lp:-mb-16 lp:self-end"><Portrait src={c.quote.photoImage} alt={c.quote.author} glow="rgba(255,138,0,.28)" height="max-h-[460px] lp:max-h-[560px]" /></div>
             <figure>
-              <svg viewBox="0 0 48 36" width="44" height="34" fill="#d7141e" aria-hidden="true"><path d="M0 0h20v16c0 11-6 18-16 20v-7c4-2 6-5 6-9H0zM27 0h20v16c0 11-6 18-16 20v-7c4-2 6-5 6-9H27z" /></svg>
-              <blockquote className="mb-4 mt-2 font-heading text-[clamp(22px,3vw,34px)] leading-[1.4] text-gold"><Rich text={c.quote.text} /></blockquote>
+              <svg viewBox="0 0 48 36" width="44" height="34" fill="#ff8a00" aria-hidden="true"><path d="M0 0h20v16c0 11-6 18-16 20v-7c4-2 6-5 6-9H0zM27 0h20v16c0 11-6 18-16 20v-7c4-2 6-5 6-9H27z" /></svg>
+              <blockquote className="mb-4 mt-2 font-heading text-[clamp(22px,3vw,34px)] leading-[1.4] text-flame-deep"><Rich text={c.quote.text} /></blockquote>
               <figcaption className="text-xl text-soft">{c.quote.author}</figcaption>
             </figure>
           </div>
@@ -156,38 +156,38 @@ export default async function Page() {
           <h2 className="t-h2 mb-8 mt-2"><Rich text={c.how.title} /></h2>
           <div className="grid grid-cols-1 items-center gap-4 lp:grid-cols-[minmax(0,1fr)_80px_minmax(0,1fr)]">
             <div className={`${card} p-7`}><Photo src={c.how.leftImage} width={112} className="mx-auto size-28 object-contain" /><div className="t-h3 mt-3">{c.how.leftTitle}</div><div className="mt-1 text-soft">{c.how.leftText}</div></div>
-            <div className="hidden text-[44px] font-extrabold text-gold lp:block" aria-hidden="true">→</div>
+            <div className="hidden text-[44px] font-extrabold text-flame-deep lp:block" aria-hidden="true">→</div>
             <div className={`${card} p-7`}><Photo src={c.how.rightImage} width={112} className="mx-auto size-28 object-contain" /><div className="t-h3 mt-3">{c.how.rightTitle}</div><div className="mt-1 text-soft">{c.how.rightText}</div></div>
           </div>
-          <div className="mx-auto mt-12 max-w-[720px] rounded-3xl border-2 border-gold bg-gold-bg px-[18px] py-8 lp:px-6">
-            <div className="text-xl font-bold text-gold">{c.how.boxTop}</div>
-            <div className="my-2 text-balance font-heading text-[clamp(28px,4.2vw,40px)] leading-[1.28] text-white"><Rich text={c.how.boxTitle} /></div>
+          <div className="mx-auto mt-12 max-w-[720px] rounded-3xl border-2 border-flame bg-flame-bg px-[18px] py-8 lp:px-6">
+            <div className="text-xl font-bold text-flame-deep">{c.how.boxTop}</div>
+            <div className="my-2 text-balance font-heading text-[clamp(28px,4.2vw,40px)] leading-[1.28] text-strong"><Rich text={c.how.boxTitle} /></div>
             <div className="text-[22px] font-bold text-alert">{c.how.boxQuestion}</div>
           </div>
           <p className="mb-3 mt-8 text-soft">{c.how.buttonIntro}</p>
           <Cta top={c.how.buttonTop}>{c.how.button}</Cta>
         </section>
 
-        <div className="bg-brand-red px-[18px] py-10 text-center lp:px-6"><p className="font-heading text-[clamp(22px,3vw,34px)] leading-[1.4] text-white"><Rich text={c.redBand.text} bold="text-ink" /></p></div>
+        <div className="bg-slate-gradient px-[18px] py-10 text-center lp:px-6"><p className="font-heading text-[clamp(22px,3vw,34px)] leading-[1.4] text-white"><Rich text={c.redBand.text} bold="text-flame-light" /></p></div>
 
         <section className="bg-danger-deep">
           <div className={`${wide} ${pad} grid grid-cols-1 items-start gap-12 lp:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)]`}>
             <div>
               <h2 className="t-h2"><Rich text={c.fear.title} /></h2>
-              <p className="mb-2 mt-4 text-[22px] font-bold text-white">{c.fear.subtitle}</p>
+              <p className="mb-2 mt-4 text-[22px] font-bold text-strong">{c.fear.subtitle}</p>
               <p className="t-lead mb-6"><Rich text={c.fear.lead} /></p>
               <ul className="flex flex-col gap-3">
                 {c.fear.items.map((item, i) => <li key={i} className="flex items-start gap-3.5 rounded-xl bg-danger-bg px-4 py-3.5"><Icon name="cross" className="mt-1 text-alert" /><span><Rich text={item} /></span></li>)}
               </ul>
             </div>
             <div className="flex flex-col gap-5">
-              <Portrait src={c.fear.photoImage} alt="" glow="rgba(215,20,30,.25)" height="max-h-[340px] lp:max-h-[380px]" />
+              <Portrait src={c.fear.photoImage} alt="" glow="rgba(212,32,39,.25)" height="max-h-[340px] lp:max-h-[380px]" />
               <div className="rounded-[20px] border-2 border-alert p-6">
                 <p className="mb-2.5 font-heading text-[22px] leading-[1.4] lp:text-[24px]"><Rich text={c.fear.boxTitle} /></p>
                 <p className="text-soft"><Rich text={c.fear.boxText} /></p>
               </div>
               <p className="text-[19px]"><Rich text={c.fear.note} /></p>
-              <Cta red>{c.fear.button}</Cta>
+              <Cta main>{c.fear.button}</Cta>
             </div>
           </div>
         </section>
@@ -200,11 +200,11 @@ export default async function Page() {
               <div key={i} className={`${card} flex flex-col gap-3 p-7`}>
                 <div className="t-label">{c.causes.problemLabel}</div><div className="t-h3 -mt-1.5">{item.problem}</div>
                 <div className="t-label">{c.causes.causeLabel}</div><div className="-mt-1.5 font-semibold text-alert">{item.cause}</div>
-                <div className="mt-auto rounded-xl border border-gold/60 bg-gold-bg px-4 py-3 font-heading text-[22px] text-gold">{item.solution}</div>
+                <div className="mt-auto rounded-xl border border-flame/60 bg-flame-bg px-4 py-3 font-heading text-[22px] text-flame-deep">{item.solution}</div>
               </div>
             ))}
           </div>
-          <p className="mt-10 text-center font-display text-[21px] font-bold text-gold lp:text-[24px]"><Rich text={c.causes.closing} /></p>
+          <p className="mt-10 text-center font-display text-[21px] font-bold text-flame-deep lp:text-[24px]"><Rich text={c.causes.closing} /></p>
         </section>
 
         <section className={`border-t ${raised}`}>
@@ -216,40 +216,40 @@ export default async function Page() {
               <h3 className="t-h2 mb-6"><Rich text={c.quiz.title} /></h3>
               <div className="grid grid-cols-1 gap-4 lp:grid-cols-3">
                 {c.quiz.items.map((q, i) => i === c.quiz.items.length - 1 ? (
-                  <div key={i} className="rounded-2xl border-2 border-alert bg-[#2A0A0D] p-5"><div className="text-[#FFB3B8]">{q.question}</div><div className="text-[24px] font-extrabold text-alert">{q.answer}</div></div>
+                  <div key={i} className="rounded-2xl border-2 border-alert bg-danger-bg p-5"><div className="text-danger-soft">{q.question}</div><div className="text-[24px] font-extrabold text-alert">{q.answer}</div></div>
                 ) : (
-                  <div key={i} className="rounded-2xl bg-ink-card p-5"><div className="text-muted">{q.question}</div><div className="text-[22px] font-bold">{q.answer}</div></div>
+                  <div key={i} className="rounded-2xl border border-line bg-page-card p-5"><div className="text-muted">{q.question}</div><div className="text-[22px] font-bold">{q.answer}</div></div>
                 ))}
               </div>
               <Cta className="mt-6">{c.quiz.button}</Cta>
             </div>
-            <div className="mb-12 rounded-[28px] border-2 border-gold bg-ink px-4 py-12 text-center lp:px-6">
+            <div className="mb-12 rounded-[28px] border-2 border-flame bg-page px-4 py-12 text-center lp:px-6">
               <div className="text-xs font-bold tracking-[2px] text-muted lp:text-sm lp:tracking-[4px]">{c.value.eyebrow}</div>
-              <div className="my-3 font-heading text-[clamp(36px,8vw,64px)] leading-[1.1] text-gold">{c.value.big}</div>
-              <div className="inline-block rounded-full bg-brand-red px-5 py-1.5 text-xl font-bold text-white">{c.value.badge}</div>
+              <div className="my-3 font-heading text-[clamp(36px,8vw,64px)] leading-[1.1] text-flame-deep">{c.value.big}</div>
+              <div className="inline-block rounded-full bg-steel px-5 py-1.5 text-xl font-bold text-white">{c.value.badge}</div>
               <p className="mx-auto mb-1 mt-5 max-w-[640px] text-xl"><Rich text={c.value.lead} /></p>
               <p className="mx-auto max-w-[640px] text-soft"><Rich text={c.value.text} /></p>
               <p className="mb-4 mt-5 font-heading text-[22px] lp:text-[26px]"><Rich text={c.value.closing} /></p>
               <Cta top={c.value.buttonTop}>{c.value.button}</Cta>
             </div>
             <div className="flex flex-col gap-6">{c.learn.days.slice(1).map(day)}</div>
-            <div className="mt-10 text-center"><Cta red pulse>{c.learn.button}</Cta></div>
+            <div className="mt-10 text-center"><Cta main pulse>{c.learn.button}</Cta></div>
           </div>
         </section>
 
-        <div className="border-y border-gold/40 bg-gold-bg px-6 py-10 text-center"><p className="font-heading text-[clamp(22px,3vw,34px)] leading-[1.4] text-white"><Rich text={c.goldBand.text} /></p></div>
+        <div className="border-y border-flame/40 bg-flame-bg px-6 py-10 text-center"><p className="font-heading text-[clamp(22px,3vw,34px)] leading-[1.4] text-strong"><Rich text={c.goldBand.text} /></p></div>
 
         <section className={`${wide} ${pad} grid grid-cols-1 items-center gap-12 lp:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]`}>
-          <Portrait src={c.story.photoImage} alt="" glow="rgba(212,175,55,.25)" height="max-h-[420px] lp:max-h-[600px]" />
+          <Portrait src={c.story.photoImage} alt="" glow="rgba(255,138,0,.25)" height="max-h-[420px] lp:max-h-[600px]" />
           <div>
             <p className="t-eyebrow">{c.story.eyebrow}</p>
             <h2 className="t-h2 mb-6 mt-1.5"><Rich text={c.story.title} /></h2>
             <div className="mb-6 grid grid-cols-3 gap-3">
-              {c.story.stats.map((s, i) => <div key={i} className="rounded-2xl bg-ink-card p-4 text-center"><div className={`font-heading text-[clamp(26px,3vw,36px)] leading-none ${i === 2 ? "text-alert" : "text-gold"}`}>{s.value}</div><div className="text-soft">{s.label}</div></div>)}
+              {c.story.stats.map((s, i) => <div key={i} className="rounded-2xl border border-line bg-page-card p-4 text-center"><div className={`font-heading text-[clamp(26px,3vw,36px)] leading-none ${i === 2 ? "text-alert" : "text-flame-deep"}`}>{s.value}</div><div className="text-soft">{s.label}</div></div>)}
             </div>
-            <p className="mb-4 text-soft"><Rich text={c.story.text} bold="text-white" /></p>
-            <div className="my-5 flex flex-wrap items-center gap-3 font-heading text-[22px] lp:text-[24px]"><span className="text-dim line-through decoration-alert">{c.story.fromText}</span><span className="text-gold">→</span><span className="text-gold">{c.story.toText}</span></div>
-            <p className="mb-4 text-soft"><Rich text={c.story.text2} bold="text-white" /></p>
+            <p className="mb-4 text-soft"><Rich text={c.story.text} bold="text-strong" /></p>
+            <div className="my-5 flex flex-wrap items-center gap-3 font-heading text-[22px] lp:text-[24px]"><span className="text-dim line-through decoration-alert">{c.story.fromText}</span><span className="text-flame-deep">→</span><span className="text-flame-deep">{c.story.toText}</span></div>
+            <p className="mb-4 text-soft"><Rich text={c.story.text2} bold="text-strong" /></p>
             <p className="mb-6 text-xl font-bold"><Rich text={c.story.closing} /></p>
             <Cta>{c.story.button}</Cta>
           </div>
@@ -258,16 +258,16 @@ export default async function Page() {
         <section className={`border-y ${raised}`}>
           <div className={`${wide} ${pad}`}>
             <div className="grid grid-cols-1 items-center gap-12 lp:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
-              <Photo src={c.mentor.photoImage} width={600} alt={c.mentor.name} className="h-[460px] w-full rounded-3xl border-[3px] border-gold object-cover object-top" />
+              <Photo src={c.mentor.photoImage} width={600} alt={c.mentor.name} className="h-[460px] w-full rounded-3xl border-[3px] border-flame object-cover object-top" />
               <div>
                 <p className="t-eyebrow">{c.mentor.eyebrow}</p>
                 <h2 className="t-h2 mb-2.5 mt-1.5">{c.mentor.name}</h2>
                 <p className="t-lead mb-5"><Rich text={c.mentor.bio} /></p>
                 <div className="mb-5 grid grid-cols-2 gap-3 lp:grid-cols-4">
-                  {c.mentor.stats.map((s, i) => <div key={i} className="rounded-[14px] bg-ink p-3.5"><div className="font-heading text-[26px] leading-[1.1] text-gold">{s.value}</div><div className="text-[15px] text-soft">{s.label}</div></div>)}
+                  {c.mentor.stats.map((s, i) => <div key={i} className="rounded-[14px] bg-page p-3.5"><div className="font-heading text-[26px] leading-[1.1] text-flame-deep">{s.value}</div><div className="text-[15px] text-soft">{s.label}</div></div>)}
                 </div>
                 {c.mentor.tags.length > 0 && <><p className="mb-2.5 text-soft">{c.mentor.tagsTitle}</p>
-                  <div className="mb-5 flex flex-wrap gap-2">{c.mentor.tags.map((tag, i) => <span key={i} className="rounded-full border border-line bg-ink px-3.5 py-1.5">{tag}</span>)}</div></>}
+                  <div className="mb-5 flex flex-wrap gap-2">{c.mentor.tags.map((tag, i) => <span key={i} className="rounded-full border border-line bg-page px-3.5 py-1.5">{tag}</span>)}</div></>}
                 <p className="text-xl font-bold"><Rich text={c.mentor.closing} /></p>
               </div>
             </div>
@@ -281,9 +281,9 @@ export default async function Page() {
         <section className={`${mid} ${pad}`}>
           <h2 className="t-h2 mb-8 text-center"><Rich text={c.fit.title} /></h2>
           <div className="grid grid-cols-1 gap-5 lp:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)]">
-            <div className="rounded-[20px] border-2 border-gold bg-ink-card p-7"><div className="mb-3.5 text-[22px] font-extrabold text-gold">{c.fit.yesTitle}</div>
-              {c.fit.yes.map((x, i) => <div key={i} className="mb-2.5 flex gap-2.5"><Icon name="check" className="mt-1 text-gold" /><span>{x}</span></div>)}</div>
-            <div className="rounded-[20px] border border-line bg-ink-deep p-7 text-muted"><div className="mb-3.5 text-[22px] font-extrabold text-soft">{c.fit.noTitle}</div>
+            <div className="rounded-[20px] border-2 border-flame bg-page-card p-7"><div className="mb-3.5 text-[22px] font-extrabold text-flame-deep">{c.fit.yesTitle}</div>
+              {c.fit.yes.map((x, i) => <div key={i} className="mb-2.5 flex gap-2.5"><Icon name="check" className="mt-1 text-flame-deep" /><span>{x}</span></div>)}</div>
+            <div className="rounded-[20px] border border-line bg-page-deep p-7 text-muted"><div className="mb-3.5 text-[22px] font-extrabold text-soft">{c.fit.noTitle}</div>
               {c.fit.no.map((x, i) => <div key={i} className="mb-2.5 flex gap-2.5"><Icon name="cross" className="mt-1" /><span>{x}</span></div>)}</div>
           </div>
         </section>
@@ -291,8 +291,8 @@ export default async function Page() {
         <section className={`${mid} pb-12 lp:pb-16`}>
           <h2 className="t-h2 mb-7 text-center"><Rich text={c.versus.title} /></h2>
           <div className="grid grid-cols-1 gap-5 lp:grid-cols-2">
-            <div className="rounded-3xl bg-[#18181B] p-9 text-center text-muted"><div className="t-label">{c.versus.leftLabel}</div><div className="t-h3 my-3 lp:text-[28px]">{c.versus.leftTitle}</div><div className="text-[22px] font-bold text-alert">{c.versus.leftText}</div></div>
-            <div className="rounded-3xl border-2 border-gold bg-gold-bg p-9 text-center shadow-[0_0_60px_rgba(212,175,55,.12)]"><div className="t-eyebrow">{c.versus.rightLabel}</div><div className="t-h3 my-3 lp:text-[28px]">{c.versus.rightTitle}</div><div className="text-[22px] font-bold text-gold">{c.versus.rightText}</div></div>
+            <div className="rounded-3xl bg-page-raised p-9 text-center text-muted"><div className="t-label">{c.versus.leftLabel}</div><div className="t-h3 my-3 lp:text-[28px]">{c.versus.leftTitle}</div><div className="text-[22px] font-bold text-alert">{c.versus.leftText}</div></div>
+            <div className="rounded-3xl border-2 border-flame bg-flame-bg p-9 text-center shadow-[0_0_60px_rgba(255,138,0,.12)]"><div className="t-eyebrow">{c.versus.rightLabel}</div><div className="t-h3 my-3 lp:text-[28px]">{c.versus.rightTitle}</div><div className="text-[22px] font-bold text-flame-deep">{c.versus.rightText}</div></div>
           </div>
           <div className="mt-7 text-center"><Cta top={c.versus.buttonTop}>{c.versus.button}</Cta></div>
         </section>
@@ -302,8 +302,8 @@ export default async function Page() {
             <h2 className="t-h2 mb-7 text-center">{c.faq.title}</h2>
             <div className="flex flex-col gap-3">
               {c.faq.items.map((f, i) => (
-                <details key={i} className="group rounded-[14px] border border-line bg-ink px-5 py-4">
-                  <summary className="flex justify-between gap-3 text-[19px] font-bold">{f.question}<span aria-hidden="true" className="text-2xl leading-none text-gold transition-transform group-open:rotate-45">+</span></summary>
+                <details key={i} className="group rounded-[14px] border border-line bg-page px-5 py-4">
+                  <summary className="flex justify-between gap-3 text-[19px] font-bold">{f.question}<span aria-hidden="true" className="text-2xl leading-none text-flame-deep transition-transform group-open:rotate-45">+</span></summary>
                   <p className="mt-3 text-soft"><Rich text={f.answer} /></p>
                 </details>
               ))}
@@ -315,30 +315,30 @@ export default async function Page() {
           <h2 className="t-h2 mb-7 text-center"><Rich text={c.offer.title} /></h2>
           <div className="mb-12 grid grid-cols-1 gap-5 lp:grid-cols-2">
             <div className={`${card} p-7 text-muted`}><div className="mb-2 text-xl font-extrabold text-soft">{c.offer.leftTitle}</div><p><Rich text={c.offer.leftText} /></p></div>
-            <div className="rounded-[20px] border-2 border-gold bg-gold-bg p-7"><div className="mb-2 text-xl font-extrabold text-gold">{c.offer.rightTitle}</div><p><Rich text={c.offer.rightText} /></p></div>
+            <div className="rounded-[20px] border-2 border-flame bg-flame-bg p-7"><div className="mb-2 text-xl font-extrabold text-flame-deep">{c.offer.rightTitle}</div><p><Rich text={c.offer.rightText} /></p></div>
           </div>
           <p className="mb-7 text-center text-[22px] font-bold"><Rich text={c.offer.question} /></p>
-          <div className="relative mx-auto max-w-[620px] rounded-[28px] border-2 border-gold bg-ink px-5 py-8 shadow-[0_0_80px_rgba(212,175,55,.15)] lp:px-7">
+          <div className="relative mx-auto max-w-[620px] rounded-[28px] border-2 border-flame bg-page px-5 py-8 shadow-[0_0_80px_rgba(255,138,0,.15)] lp:px-7">
             <div className="mb-4 flex items-center gap-4">{logo("size-[84px] rounded-xl")}<div><div className="font-heading text-[22px] leading-[1.25]">{c.offer.cardTitle}</div><div className="text-[15px] text-muted">{c.offer.cardNote}</div></div></div>
             <div className="flex justify-between gap-3 border-y border-line py-4"><span>{c.offer.cardItem}</span>{c.brand.regularPrice && <s className="whitespace-nowrap text-dim">{c.brand.regularPrice}</s>}</div>
-            <div className="mb-2 mt-5 text-center"><div className="text-muted">{c.offer.giftNote}</div><div className="font-heading text-[56px] leading-[1.05] text-gold">{c.brand.offerPrice}</div></div>
+            <div className="mb-2 mt-5 text-center"><div className="text-muted">{c.offer.giftNote}</div><div className="font-heading text-[56px] leading-[1.05] text-flame-deep">{c.brand.offerPrice}</div></div>
             <div id="offer" className="mb-5 mt-3 scroll-mt-14"><Countdown {...clock} box="w-[72px] py-2.5" /></div>
             <JoinForm text={c.offer} />
-            <p className="mt-3.5 flex items-center justify-center gap-2 text-center text-[15px] text-soft"><Icon name="lock" className="text-gold" />{c.offer.safeNote}</p>
+            <p className="mt-3.5 flex items-center justify-center gap-2 text-center text-[15px] text-soft"><Icon name="lock" className="text-flame-deep" />{c.offer.safeNote}</p>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[#222225] px-6 pb-28 pt-8 text-center text-[15px] text-dim lp:pb-10">
+      <footer className="border-t border-line bg-page-raised px-6 pb-28 pt-8 text-center text-[15px] text-dim lp:pb-10">
         {logo("mx-auto size-[120px]")}
         <div>{c.footer.text}{c.footer.linkUrl && <> · <a href={c.footer.linkUrl} rel="noopener" className="text-dim">{c.footer.linkText}</a></>}</div>
         <nav className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm" aria-label="নীতিমালা"><a href="/privacy" className="text-dim">{c.footer.privacyLabel}</a><a href="/terms" className="text-dim">{c.footer.termsLabel}</a></nav>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-[60] flex items-center gap-2.5 border-t-2 border-gold bg-ink px-3 py-2.5 lp:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-[60] flex items-center gap-2.5 border-t-2 border-flame bg-page px-3 py-2.5 lp:hidden">
         {logo("size-12 flex-none")}
-        <div className="min-w-0 flex-1 leading-[1.3]"><div className="text-lg font-extrabold text-gold">{c.brand.offerPrice} {c.brand.regularPrice && <s className="text-sm font-medium text-dim">{c.brand.regularPrice}</s>}</div><div className="text-[13px] text-muted">{c.brand.stickyNote}</div></div>
-        <a href="#offer" className="inline-flex min-h-11 items-center rounded-xl bg-brand-red px-4 py-3 text-base font-extrabold text-white hover:text-white">{c.brand.stickyButton}</a>
+        <div className="min-w-0 flex-1 leading-[1.3]"><div className="text-lg font-extrabold text-flame-deep">{c.brand.offerPrice} {c.brand.regularPrice && <s className="text-sm font-medium text-dim">{c.brand.regularPrice}</s>}</div><div className="text-[13px] text-muted">{c.brand.stickyNote}</div></div>
+        <a href="#offer" className="inline-flex min-h-11 items-center rounded-xl bg-flame-gradient px-4 py-3 text-base font-extrabold text-navy hover:text-navy">{c.brand.stickyButton}</a>
       </div>
     </>
   );

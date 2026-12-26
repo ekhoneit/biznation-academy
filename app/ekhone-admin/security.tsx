@@ -45,7 +45,7 @@ export function Security({ email, enabled, notify }: { email: string; enabled: b
     return error;
   });
 
-  const box = "flex flex-col gap-4 rounded-2xl border border-line bg-ink-card p-5";
+  const box = "flex flex-col gap-4 rounded-2xl border border-line bg-page-card p-5";
   const password = (name: string, label: string, complete: string, min?: number) => (
     <label className="text-[15px]">{label}<input className="field mt-1" name={name} type="password" autoComplete={complete} minLength={min} maxLength={128} required /></label>
   );
@@ -53,21 +53,21 @@ export function Security({ email, enabled, notify }: { email: string; enabled: b
     <div className="grid max-w-[900px] grid-cols-1 gap-5">
       <p className="text-muted">লগইন: {email}</p>
       <div className={box}>
-        <h2 className="font-heading text-[20px]">2FA (দুই ধাপের লগইন): <span className={on ? "text-gold" : "text-alert"}>{on ? "চালু" : "বন্ধ"}</span></h2>
+        <h2 className="font-heading text-[20px]">2FA (দুই ধাপের লগইন): <span className={on ? "text-flame-deep" : "text-alert"}>{on ? "চালু" : "বন্ধ"}</span></h2>
         <p className="text-[15px] text-muted">চালু থাকলে পাসওয়ার্ড ফাঁস হলেও ফোনের কোড ছাড়া কেউ ঢুকতে পারবে না। চালু রাখা উচিত।</p>
         {setup ? (
           <form onSubmit={confirmCode} className="flex flex-col gap-4">
             <p>১। Google Authenticator দিয়ে QR scan করুন:</p>
             <img src={setup.qr} alt="2FA QR code" width={220} height={220} className="rounded-lg" />
             <p className="break-all text-[15px] text-muted">অথবা key লিখুন: {setup.key}</p>
-            <div>২। এই backup code গুলো নিরাপদ জায়গায় রাখুন। ফোন হারালে এগুলো দিয়ে ঢুকবেন:<div className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-ink p-3 font-mono text-sm">{setup.codes.map((c) => <span key={c}>{c}</span>)}</div></div>
+            <div>২। এই backup code গুলো নিরাপদ জায়গায় রাখুন। ফোন হারালে এগুলো দিয়ে ঢুকবেন:<div className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-page p-3 font-mono text-sm">{setup.codes.map((c) => <span key={c}>{c}</span>)}</div></div>
             <label className="text-[15px]">৩। অ্যাপের ৬ ডিজিটের কোড<input className="field mt-1" name="code" inputMode="numeric" pattern="\d{6}" autoComplete="one-time-code" required /></label>
-            <button className="gold-btn self-start" disabled={busy}>চালু করুন</button>
+            <button className="main-btn self-start" disabled={busy}>চালু করুন</button>
           </form>
         ) : (
           <form onSubmit={on ? disable : start} className="flex flex-col gap-4">
             {password("password", "বর্তমান পাসওয়ার্ড", "current-password")}
-            <button className={`${on ? "small-btn" : "gold-btn"} self-start`} disabled={busy}>{on ? "2FA বন্ধ করুন" : "2FA চালু করুন"}</button>
+            <button className={`${on ? "small-btn" : "main-btn"} self-start`} disabled={busy}>{on ? "2FA বন্ধ করুন" : "2FA চালু করুন"}</button>
           </form>
         )}
       </div>
@@ -76,7 +76,7 @@ export function Security({ email, enabled, notify }: { email: string; enabled: b
         {password("current", "বর্তমান পাসওয়ার্ড", "current-password")}
         {password("next", "নতুন পাসওয়ার্ড (কমপক্ষে ১২ অক্ষর)", "new-password", 12)}
         {password("again", "নতুন পাসওয়ার্ড আবার", "new-password", 12)}
-        <button className="gold-btn self-start" disabled={busy}>বদলান</button>
+        <button className="main-btn self-start" disabled={busy}>বদলান</button>
       </form>
     </div>
   );

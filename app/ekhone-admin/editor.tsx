@@ -33,8 +33,8 @@ function ImageField({ name, value, onChange, notify }: Omit<FieldProps, "value" 
     <div>
       <div className="mb-1 text-[15px] font-semibold text-soft">{fieldLabel(name)}</div>
       <div className="flex flex-wrap items-center gap-3">
-        {src && <img src={photoUrl(src, 200)} alt="" className={`h-24 max-w-[160px] rounded-lg border border-line bg-ink object-contain ${preview ? "opacity-50" : ""}`} />}
-        <label className="small-btn cursor-pointer focus-within:border-gold">{preview ? "আপলোড হচ্ছে…" : src ? "ছবি বদলান" : "ছবি দিন"}
+        {src && <img src={photoUrl(src, 200)} alt="" className={`h-24 max-w-[160px] rounded-lg border border-line bg-page object-contain ${preview ? "opacity-50" : ""}`} />}
+        <label className="small-btn cursor-pointer focus-within:border-flame">{preview ? "আপলোড হচ্ছে…" : src ? "ছবি বদলান" : "ছবি দিন"}
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" disabled={!!preview}
             onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) upload(file); }} /></label>
         {value && !preview && <button type="button" className="text-[15px] text-alert" onClick={() => onChange("")}>সরান</button>}
@@ -62,10 +62,10 @@ function Field({ name, value, template, onChange, notify }: FieldProps) {
     const swap = (from: number, to: number) => { const next = [...value]; [next[from], next[to]] = [next[to], next[from]]; onChange(next); };
     return (
       <fieldset className="rounded-xl border border-line p-3 lp:p-4">
-        <legend className="px-2 text-[15px] font-bold text-gold">{fieldLabel(name)}</legend>
+        <legend className="px-2 text-[15px] font-bold text-flame-deep">{fieldLabel(name)}</legend>
         <div className="flex flex-col gap-3">
           {value.map((item, i) => (
-            <div key={i} className="rounded-lg bg-ink p-3">
+            <div key={i} className="rounded-lg bg-page p-3">
               <div className="mb-1 flex items-center justify-end gap-1 text-[15px] text-muted"><span className="mr-auto">#{i + 1}</span>
                 <button type="button" className="px-2 disabled:opacity-30" disabled={i === 0} aria-label="উপরে নিন" onClick={() => swap(i, i - 1)}>↑</button>
                 <button type="button" className="px-2 disabled:opacity-30" disabled={i === value.length - 1} aria-label="নিচে নিন" onClick={() => swap(i, i + 1)}>↓</button>
@@ -121,17 +121,17 @@ export function Editor({ initial, initialVersion, notify }: { initial: SiteConte
   return (
     <section className="grid grid-cols-1 gap-5 lp:grid-cols-[230px_minmax(0,1fr)]">
       <select className="field lp:hidden" aria-label="কোন অংশ" value={section} onChange={(e) => setSection(e.target.value as keyof SiteContent)}>{keys.map((k) => <option key={k} value={k}>{sectionLabels[k]}</option>)}</select>
-      <nav className="hidden flex-col lp:flex">{keys.map((k) => <button key={k} onClick={() => setSection(k)} className={`rounded-lg px-3 py-1.5 text-left text-[15px] ${k === section ? "bg-gold-bg font-bold text-gold" : "text-soft hover:bg-ink-card"}`}>{sectionLabels[k]}</button>)}</nav>
-      <div className="rounded-2xl border border-line bg-ink-card p-4 lp:p-6">
+      <nav className="hidden flex-col lp:flex">{keys.map((k) => <button key={k} onClick={() => setSection(k)} className={`rounded-lg px-3 py-1.5 text-left text-[15px] ${k === section ? "bg-flame-bg font-bold text-flame-deep" : "text-soft hover:bg-page-card"}`}>{sectionLabels[k]}</button>)}</nav>
+      <div className="rounded-2xl border border-line bg-page-card p-4 lp:p-6">
         <h2 className="mb-1 font-heading text-[22px]">{sectionLabels[section]}</h2>
-        <p className="mb-5 text-[15px] text-muted">রং দিতে: <code>*সোনালি*</code> · <code>~লাল~</code> · <code>**মোটা**</code>। নতুন লাইনের জন্য Enter চাপুন।</p>
+        <p className="mb-5 text-[15px] text-muted">রং দিতে: <code>*কমলা*</code> · <code>~লাল~</code> · <code>**মোটা**</code>। নতুন লাইনের জন্য Enter চাপুন।</p>
         <Field key={section} name={section} value={draft[section] as Json} template={defaultContent[section] as Json} onChange={update} notify={notify} />
       </div>
       {(dirty || busy) && (
-        <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-3 border-t border-gold bg-ink-raised p-3">
+        <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-3 border-t border-flame bg-page-raised p-3">
           <span className="text-soft">{busy ? "সেভ হচ্ছে…" : "সেভ করা হয়নি"}</span>
           <button className="small-btn" disabled={busy} onClick={() => setDraft(saved)}>বাতিল</button>
-          <button className="gold-btn" disabled={busy} onClick={save}>সেভ করুন</button>
+          <button className="main-btn" disabled={busy} onClick={save}>সেভ করুন</button>
         </div>
       )}
     </section>
