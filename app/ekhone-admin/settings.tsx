@@ -4,7 +4,7 @@ import type { SettingsView } from "@/lib/settings";
 import { api, message } from "./api";
 import type { Notify } from "./dashboard";
 
-export function Settings({ initial, notify }: { initial: SettingsView; notify: Notify }) {
+export function Settings({ initial, notify, onSaved }: { initial: SettingsView; notify: Notify; onSaved: () => void }) {
   const [view, setView] = useState(initial);
   const [busy, setBusy] = useState(false);
 
@@ -15,6 +15,7 @@ export function Settings({ initial, notify }: { initial: SettingsView; notify: N
     setBusy(true);
     try {
       setView(await api<SettingsView>("settings", { method: "PUT", json: values }));
+      onSaved();
       notify("সেভ হয়েছে");
     } catch (error) { notify(message(error), true); }
     setBusy(false);

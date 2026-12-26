@@ -27,6 +27,6 @@ const names: Record<string, string> = {
   cardNote: "ফর্ম: তারিখ-সময়", cardItem: "ফর্ম: প্রোগ্রাম", giftNote: "ফর্ম: উপহার লেখা", nameLabel: "নাম ঘরের লেবেল",
   namePlaceholder: "নাম ঘরের উদাহরণ", phoneLabel: "মোবাইল ঘরের লেবেল", phonePlaceholder: "মোবাইল ঘরের উদাহরণ", phoneNote: "মোবাইল ঘরের নোট",
   emailLabel: "ইমেইল ঘরের লেবেল", emailPlaceholder: "ইমেইল ঘরের উদাহরণ", loadingText: "সাবমিট হওয়ার সময়", safeNote: "ফর্মের নিচের নোট",
-  missing: "WhatsApp লিংক না থাকলে লেখা", linkText: "লিংকের লেখা", linkUrl: "লিংক (https://)", privacyLabel: "প্রাইভেসি লিংকের লেখা", termsLabel: "শর্তাবলি লিংকের লেখা",
+  linkText: "লিংকের লেখা", linkUrl: "লিংক (https://)", privacyLabel: "প্রাইভেসি লিংকের লেখা", termsLabel: "শর্তাবলি লিংকের লেখা",
 };
 export const fieldLabel = (key: string) => names[key] ?? key;

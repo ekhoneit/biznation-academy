@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { conform, blank } from "../lib/conform.ts";
 import { checkPass, createPass, decrypt, encrypt } from "../lib/crypto.ts";
 import { defaultContent } from "../lib/default-content.ts";
+import { lastGood } from "../lib/last-good.ts";
 import { csvCell, leadSchema, normalizePhone } from "../lib/lead.ts";
 import { sectionLabels } from "../lib/labels.ts";
 
@@ -44,4 +45,15 @@ test("content: default valid, kharap value bad", () => {
 test("CSV formula cholbe na", () => {
   assert.equal(csvCell("=cmd()"), `"'=cmd()"`);
   assert.equal(csvCell('a"b'), '"a""b"');
+});
+
+test("WhatsApp link: database bondho holeo shesh link thake", async () => {
+  let mode: "ok" | "down" = "down";
+  let calls = 0;
+  const link = lastGood(async () => { calls++; if (mode === "down") throw new Error("db"); return "L1"; }, [1, 1]);
+  await assert.rejects(link.get());
+  assert.equal(calls, 3);
+  mode = "ok"; assert.equal(await link.get(), "L1");
+  mode = "down"; assert.equal(await link.get(), "L1");
+  link.set("L2"); assert.equal(await link.get(), "L2");
 });

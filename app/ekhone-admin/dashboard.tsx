@@ -16,6 +16,7 @@ export function Dashboard(props: {
   leads: LeadPage; content: SiteContent; version: number; settings: SettingsView; email: string; twoFactor: boolean;
 }) {
   const [tab, setTab] = useState<keyof typeof tabs>("leads");
+  const [hasLink, setHasLink] = useState(!!props.settings.whatsappUrl);
   const [toast, setToast] = useState<{ text: string; bad: boolean } | null>(null);
   const notify = useCallback<Notify>((text, bad = false) => setToast({ text, bad }), []);
   useEffect(() => {
@@ -33,6 +34,7 @@ export function Dashboard(props: {
           <button className="small-btn" onClick={async () => { await authClient.signOut(); location.reload(); }}>লগআউট</button>
         </div>
       </header>
+      {!hasLink && <button onClick={() => setTab("settings")} className="mb-5 w-full rounded-xl border border-alert bg-danger-bg px-4 py-3 text-left font-semibold text-danger-soft">⚠ WhatsApp গ্রুপের লিংক দেওয়া হয়নি। customer গ্রুপে জয়েন হতে পারবে না। এখানে ক্লিক করে লিংক দিন।</button>}
       <nav className="mb-6 flex gap-1 overflow-x-auto border-b border-line">
         {(Object.keys(tabs) as (keyof typeof tabs)[]).map((key) => (
           <button key={key} onClick={() => setTab(key)} aria-current={tab === key ? "page" : undefined}
@@ -42,7 +44,7 @@ export function Dashboard(props: {
       {/* Tab bodlaleo unsaved lekha jeno na haray, tai shob mounted thake */}
       <div hidden={tab !== "leads"}><Leads initial={props.leads} notify={notify} active={tab === "leads"} /></div>
       <div hidden={tab !== "content"}><Editor initial={props.content} initialVersion={props.version} notify={notify} /></div>
-      <div hidden={tab !== "settings"}><Settings initial={props.settings} notify={notify} /></div>
+      <div hidden={tab !== "settings"}><Settings initial={props.settings} notify={notify} onSaved={() => setHasLink(true)} /></div>
       <div hidden={tab !== "security"}><Security email={props.email} enabled={props.twoFactor} notify={notify} /></div>
       {toast && <div role="status" className={`fixed bottom-5 left-1/2 z-[70] w-max max-w-[92vw] -translate-x-1/2 rounded-xl border px-5 py-3 font-semibold ${toast.bad ? "border-alert bg-danger-bg text-danger-soft" : "border-gold bg-gold-bg text-gold"}`}>{toast.text}</div>}
     </div>

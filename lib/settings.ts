@@ -3,6 +3,7 @@ import { z } from "zod";
 import { decrypt, encrypt } from "./crypto";
 import { db } from "./db";
 import { env } from "./env";
+import { lastGood } from "./last-good";
 import { cacheDelete, cacheGet, cacheSet } from "./redis";
 
 export const settingsSchema = z.object({
@@ -32,6 +33,13 @@ export async function saveSettings(values: z.infer<typeof settingsSchema>) {
     return db().setting.upsert({ where: { name }, create: { name, value }, update: { value } });
   }));
   await Promise.all(entries.map(([n]) => cacheDelete(`setting:${n}`)));
+  if (values.whatsappUrl) whatsapp.set(values.whatsappUrl);
+}
+
+/** Customer page-er jonno: Redis/database bondho thakleo shesh link ta dekhay. */
+const whatsapp = lastGood(() => getSetting("whatsappUrl"));
+export async function whatsappLink(): Promise<string | null> {
+  try { return await whatsapp.get(); } catch (error) { console.error("[whatsapp]", error); return null; }
 }
 
 export async function settingsView() {
