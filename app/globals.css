@@ -55,7 +55,7 @@
 
 @layer components {
   /* Admin-e lekha khali rakhle tar jaga-o thakbe na */
-  .no-gaps :is(p, h1, h2, h3, div, span, label, blockquote, figcaption, ul, a, s):empty:not([aria-hidden]) { display: none !important; }
+  .no-gaps :is(p, h1, h2, h3, h4, div, span, label, blockquote, figcaption, ul, a, s):empty:not([aria-hidden]) { display: none !important; }
   .pair > :only-child { grid-column: 1 / -1; }
   .font-heading { font-family: var(--font-display); font-weight: 800; }
   .bg-flame-gradient, .btn-main { background-image: linear-gradient(135deg, #ffc107 0%, #ff9500 45%, #ff7300 100%); }

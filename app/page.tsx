@@ -72,7 +72,35 @@ export default async function Page() {
 
   const days = c.learn.days.filter(hasText), quiz = c.quiz.items.filter(hasText);
 
-  const day = (d: (typeof c.learn.days)[number], key: number) => (
+  // Kono point-e ekadhik line thakle: prothom line card-er shironam, bakigula bullet
+  const topics = (d: (typeof c.learn.days)[number], key: number) => (
+    <div key={key}>
+      <div className="mb-8 flex flex-col items-center gap-3 text-center">
+        {hasText([d.number, d.date]) && <div className="rounded-full bg-flame-gradient px-5 py-1 font-bold text-navy"><Rich text={[d.number && `${c.learn.dayLabel} ${d.number}`, d.date].filter(Boolean).join(" · ")} /></div>}
+        <div className="rounded-full border border-flame/60 bg-flame-bg px-5 py-1 font-bold text-flame-deep"><Rich text={d.skill} /></div>
+        <h3 className="t-h3 lp:text-[30px]"><Rich text={d.title} /></h3>
+      </div>
+      <div className="grid grid-cols-1 gap-4 lp:grid-cols-2 lp:gap-5">
+        {d.points.filter(hasText).map((point, i) => {
+          const [title, ...lines] = point.split("\n").map((line) => line.replace(/^\s*[-–—•]\s*/, "").trim()).filter(Boolean);
+          return (
+            <div key={i} className="rounded-[20px] border border-line bg-page p-5 shadow-[0_10px_30px_rgba(43,55,71,.07)] lp:p-7 lp:last:odd:col-span-full">
+              <div className="flex items-center gap-4">
+                <div aria-hidden="true" className="flex size-12 flex-none items-center justify-center rounded-[14px] bg-flame-gradient font-heading text-[22px] leading-none text-navy">{String(i + 1).replace(/\d/g, (n) => "০১২৩৪৫৬৭৮৯"[+n])}</div>
+                <h4 className="font-heading text-[20px] leading-[1.35] text-strong lp:text-[22px]"><Rich text={title} /></h4>
+              </div>
+              {lines.length > 0 && <ul className="mt-4 flex flex-col gap-3 border-t border-line pt-4 text-soft">
+                {lines.map((line, n) => <li key={n} className="flex gap-3 leading-[1.6]"><Icon name="check" className="mt-1 text-flame-deep" /><span><Rich text={line} bold="text-strong" /></span></li>)}
+              </ul>}
+            </div>
+          );
+        })}
+      </div>
+      {d.outcome && <div className="mt-5 flex items-center justify-center gap-3 rounded-[20px] bg-slate-gradient px-5 py-5 text-center font-heading text-[19px] leading-[1.4] text-white lp:text-[22px]"><Icon name="gift" className="text-flame-light" /><span><Rich text={d.outcome} /></span></div>}
+    </div>
+  );
+
+  const day = (d: (typeof c.learn.days)[number], key: number) => d.points.some((point) => point.trim().includes("\n")) ? topics(d, key) : (
     <div key={key} className="grid grid-cols-1 pair gap-6 rounded-3xl border border-line bg-page p-5 lp:grid-cols-[130px_minmax(0,1fr)] lp:p-7">
       {hasText([d.number, d.date]) && <div className="self-start rounded-[18px] bg-flame-gradient p-[18px] text-center text-navy">
         <div className="font-bold"><Rich text={c.learn.dayLabel} /></div>
