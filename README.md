@@ -18,7 +18,18 @@ Admin panel-e login kore **নিরাপত্তা** theke 2FA chalu korun, 
 Chobi upload-er jonno `.env`-e `CLOUDINARY_CLOUD_NAME` ar `CLOUDINARY_UPLOAD_PRESET` (Unsigned preset) lage.
 Password vule gele: `npm run admin:reset`.
 
-## VPS-e deploy
+## Dokploy-te deploy
+
+1. Dokploy -> project -> **Create Service -> Database -> Redis**. Deploy kore "Internal Connection URL" copy korun.
+2. **Create Service -> Application**. Provider: GitHub, repo `biznation-academy`, branch `main`. Build Type: **Dockerfile**, path `Dockerfile`.
+3. **Environment** tab-e nijer `.env`-er shob line paste korun, `REDIS_URL`-e step 1-er URL din. `TUNNEL_TOKEN` lagbe na.
+4. **Domains**: `academy.biznationbd.com`, container port `3000`, HTTPS on, Let's Encrypt.
+5. Cloudflare DNS: `academy` namer A record -> VPS IP. SSL/TLS mode **Full (strict)**.
+6. **Deploy**.
+
+VPS provider-er firewall-e 80/443 sudhu [Cloudflare IP](https://www.cloudflare.com/ips/)-r jonno khola rakhle keu Cloudflare eriye server-e ashte ba nokol `CF-Connecting-IP` diye login limit eriye jete parbe na. Oi server-e Cloudflare chara onno site thakle eta korben na.
+
+## Docker Compose + Cloudflare Tunnel (Dokploy chara)
 
 1. Code clone korun, ar nijer computer-er `.env` file `scp` diye VPS-er project folder-e nin. `chmod 600 .env` din.
 2. Cloudflare Zero Trust -> Networks -> Tunnels -> notun tunnel. Token-ta `.env`-er `TUNNEL_TOKEN`-e boshan.
