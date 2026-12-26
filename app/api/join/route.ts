@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { createPass } from "@/lib/crypto";
-import { query } from "@/lib/db";
+import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { body, clientIp, json, sameOrigin } from "@/lib/guard";
 import { leadSchema } from "@/lib/lead";
@@ -22,12 +22,11 @@ export async function POST(request: Request) {
   if (website) return json({ error: "আবার চেষ্টা করুন" }, 400);
 
   try {
-    await query(
-      `insert into academy.leads (name, phone, email) values ($1, $2, $3)
-       on conflict (phone) do update set name = excluded.name, email = excluded.email,
-         submit_count = academy.leads.submit_count + 1, last_submitted_at = now()`,
-      [name, phone, email],
-    );
+    await db().lead.upsert({
+      where: { phone },
+      create: { phone, name, email },
+      update: { name, email, submit_count: { increment: 1 }, last_submitted_at: new Date() },
+    });
   } catch (error) {
     console.error("[join]", error);
     return json({ error: "সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।" }, 500);

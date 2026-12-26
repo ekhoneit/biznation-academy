@@ -41,7 +41,8 @@ const env = existsSync(FILE)
   : {};
 
 async function setupDatabase() {
-  if (env.DATABASE_URL) return console.log("DATABASE_URL age thekei ache, seta rakha holo.");
+  // Sudhu limited role-er URL rakha hoy; dashboard theke copy kora postgres URL bodle dey
+  if (/^"?postgres(ql)?:\/\/academy_app[.:]/.test(env.DATABASE_URL ?? "")) return console.log("DATABASE_URL age thekei ache, seta rakha holo.");
   console.log(`Database password (vule gele reset: https://supabase.com/dashboard/project/${REF}/database/settings)`);
   const owner = process.env.SETUP_OWNER_URL
     ?? `postgresql://postgres.${REF}:${encodeURIComponent(await ask("Database password (likhle dekha jabe na): ", true))}@${HOST}/postgres`;

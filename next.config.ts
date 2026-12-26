@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  serverExternalPackages: ["pg", "ioredis"],
+  serverExternalPackages: ["pg", "ioredis", "@prisma/client", "@prisma/adapter-pg"],
   async headers() {
     return [
       {

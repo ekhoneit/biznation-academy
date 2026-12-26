@@ -1,6 +1,6 @@
 # biznation-academy
 
-Landing page, admin panel ar API: ekta Next.js app. Database Supabase (`academy` schema), cache Redis, chobi Cloudinary.
+Landing page, admin panel ar API: ekta Next.js app. Database Supabase (`academy` schema, Prisma client), cache Redis, chobi Cloudinary.
 
 - Landing: `/`
 - WhatsApp page: `/join` (form submit-er por-i khule)
@@ -41,6 +41,10 @@ Cloudflare-e:
 - SSL/TLS mode: **Full (strict)**, "Always Use HTTPS" on.
 - Rocket Loader **off** (security policy bairer script block kore).
 - "Cache Everything" rule diben na. CSS/JS/font emnitei cache hoy.
+
+## Database bodlate hole
+
+Table, RLS ar role `supabase/migrations`-e thake. Notun change: `npx supabase migration new <name>`, SQL likhun, `npx supabase db push`, tarpor `prisma/schema.prisma` miliye `npx prisma generate`. `prisma migrate` ba `prisma db push` chalaben na.
 
 ## Test
 

@@ -1,12 +1,11 @@
-import { query } from "@/lib/db";
+import { db } from "@/lib/db";
 import { admin } from "@/lib/guard";
 import { csvCell } from "@/lib/lead";
-import type { Lead } from "@/lib/leads";
 
-const time = (value: string) => new Date(value).toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
+const time = (value: Date) => value.toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
 
 export const GET = admin(async () => {
-  const leads = await query<Lead>("select * from academy.leads order by created_at desc, id desc");
+  const leads = await db().lead.findMany({ orderBy: [{ created_at: "desc" }, { id: "desc" }] });
   const rows = [
     ["Name", "Phone", "Email", "Submit count", "Contacted", "First submit", "Last submit"],
     ...leads.map((l) => [l.name, l.phone, l.email, l.submit_count, l.contacted ? "Yes" : "No", time(l.created_at), time(l.last_submitted_at)]),

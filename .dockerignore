@@ -1,5 +1,6 @@
 .git
 .next
+lib/generated
 node_modules
 .env
 .env.*

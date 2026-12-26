@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { decrypt, encrypt } from "./crypto";
-import { query } from "./db";
+import { db } from "./db";
 import { env } from "./env";
 import { cacheDelete, cacheGet, cacheSet } from "./redis";
 
@@ -16,7 +16,7 @@ export async function getSetting(name: SettingName): Promise<string | null> {
   // Redis-eo sudhu encrypted value thake
   let value = await cacheGet(`setting:${name}`);
   if (!value) {
-    const [row] = await query<{ value: string }>("select value from academy.settings where name = $1", [name]);
+    const row = await db().setting.findUnique({ where: { name } });
     if (!row) return null;
     value = row.value;
     await cacheSet(`setting:${name}`, value);
@@ -27,11 +27,10 @@ export async function getSetting(name: SettingName): Promise<string | null> {
 export async function saveSettings(values: z.infer<typeof settingsSchema>) {
   const entries = Object.entries(values).filter((e): e is [SettingName, string] => typeof e[1] === "string");
   if (!entries.length) return;
-  await query(
-    `insert into academy.settings (name, value) select * from unnest($1::text[], $2::text[])
-     on conflict (name) do update set value = excluded.value, updated_at = now()`,
-    [entries.map(([n]) => n), entries.map(([n, v]) => encrypt(v, env.encryptionKey, n))],
-  );
+  await db().$transaction(entries.map(([name, plain]) => {
+    const value = encrypt(plain, env.encryptionKey, name);
+    return db().setting.upsert({ where: { name }, create: { name, value }, update: { value } });
+  }));
   await Promise.all(entries.map(([n]) => cacheDelete(`setting:${n}`)));
 }
 

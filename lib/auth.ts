@@ -1,5 +1,6 @@
 import "server-only";
 import { betterAuth } from "better-auth";
+import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { twoFactor } from "better-auth/plugins";
 import { db } from "./db";
@@ -11,7 +12,7 @@ const create = () =>
     baseURL: env.appUrl,
     secret: env.authSecret,
     trustedOrigins: [env.appUrl],
-    database: db(),
+    database: prismaAdapter(db(), { provider: "postgresql" }),
     // Bahire theke account khola bondho. Admin sudhu "npm run setup" diye toiri hoy.
     emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength: 12, maxPasswordLength: 128 },
     session: { expiresIn: 60 * 60 * 24 * 3, updateAge: 60 * 60 * 12 },

@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "prisma generate && next dev",
+    "build": "prisma generate && next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "prisma generate && tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "setup": "node scripts/setup.mjs",
     "admin:reset": "node scripts/setup.mjs --admin-only"
@@ -15,6 +15,8 @@
   "dependencies": {
     "@fontsource/anek-bangla": "^6.0.0",
     "@fontsource/hind-siliguri": "^6.0.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "better-auth": "^1.7.32",
     "ioredis": "^6.2.0",
     "next": "^16.5.3",
@@ -32,6 +34,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "prisma": "^7.10.1",
     "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
