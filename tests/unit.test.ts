@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { conform, blank } from "../lib/conform.ts";
+import { conform, blank, hasText } from "../lib/conform.ts";
 import { checkPass, createPass, decrypt, encrypt } from "../lib/crypto.ts";
 import { defaultContent } from "../lib/default-content.ts";
 import { lastGood } from "../lib/last-good.ts";
@@ -42,6 +42,9 @@ test("content: default valid, kharap value bad", () => {
   assert.equal(conform({ aToggle: "on" }, { aToggle: "off" }, true).aToggle, "off");
   assert.equal(conform({ aToggle: "on" }, { aToggle: "x" }).aToggle, "on");
   assert.throws(() => conform({ aToggle: "on" }, { aToggle: "x" }, true));
+  assert.equal(conform({ a: "x" }, { a: " \n" }, true).a, "");
+  assert.equal(hasText({ photoImage: "/x.svg", aToggle: "on", list: [{ a: " " }] }), false);
+  assert.equal(hasText({ list: [{ a: "" }, { a: "x" }] }), true);
   assert.deepEqual(blank(t.list[0]), { a: "" });
 });
 

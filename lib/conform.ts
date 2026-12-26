@@ -8,6 +8,7 @@ function text(template: string, input: unknown, key: string, strict: boolean): s
     return template;
   };
   if (typeof input !== "string") return fail("text lagbe");
+  if (!input.trim() && !/(Date|Toggle)$/.test(key)) return ""; // shudhu space = khali
   if (input.length > 20_000) return fail("text onek boro");
   if (/Image$/.test(key) && input && !/^\/(?!\/)[\w./-]+$/.test(input) && !/^https:\/\/res\.cloudinary\.com\/[^\s"'<>\\]+$/.test(input))
     return fail("chobi upload korte hobe");
@@ -38,6 +39,13 @@ export function conform<T extends Json>(template: T, input: unknown, strict = fa
   return Object.fromEntries(
     Object.entries(template).map(([k, value]) => [k, k in source ? conform(value, source[k], strict, k) : value]),
   ) as T;
+}
+
+/** Kono lekha ache? (chobi ar on/off dhora hoy na) */
+export function hasText(value: Json): boolean {
+  if (typeof value === "string") return value.trim() !== "";
+  if (Array.isArray(value)) return value.some(hasText);
+  return Object.entries(value).some(([key, v]) => !/(Image|Toggle)$/.test(key) && hasText(v));
 }
 
 /** "Add" button-er jonno khali item */
