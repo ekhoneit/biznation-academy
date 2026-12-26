@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { Rich } from "./rich";
 
 const bn = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]);
 const subscribe = (tick: () => void) => { const id = setInterval(tick, 1000); return () => clearInterval(id); };
@@ -17,7 +18,7 @@ export function CountdownBar({ deadline, before, after }: Props) {
   const left = useLeft(deadline);
   return (
     <>
-      <span className="font-display">{left?.done ? after : before}</span>
+      <span className="font-display"><Rich text={left?.done ? after : before} /></span>
       {!left?.done && (
         <span className="rounded-md bg-navy px-2 py-px font-display font-bold text-flame-light tabular-nums">
           {left ? `${bn(left.parts[0])} দিন ${left.parts.slice(1).map(bn).join(":")}` : "-- দিন --:--:--"}
@@ -31,7 +32,7 @@ export function Countdown({ deadline, before, after, box }: Props & { box: strin
   const left = useLeft(deadline);
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="text-center font-bold text-danger-soft">{left?.done ? after : before}</div>
+      <div className="text-center font-bold text-danger-soft"><Rich text={left?.done ? after : before} /></div>
       {!left?.done && (
         <div className="flex justify-center gap-2" role="timer" aria-live="off">
           {["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((label, i) => (

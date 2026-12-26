@@ -60,6 +60,9 @@
   .font-heading { font-family: var(--font-display); font-weight: 800; }
   .bg-flame-gradient, .btn-main { background-image: linear-gradient(135deg, #ffc107 0%, #ff9500 45%, #ff7300 100%); }
   .bg-slate-gradient, .btn-steel { background-image: linear-gradient(135deg, #56657a 0%, #3d4c5f 45%, #2b3747 100%); }
+  /* Rongin button/banner-er upor *komola* ar ~lal~ jeno pora jay */
+  .btn-main, .bg-flame-gradient { --color-flame-deep: #8a1c00; --color-alert: #a00010; }
+  .btn-steel, .bg-slate-gradient, .bg-steel { --color-flame-deep: var(--color-flame-light); --color-alert: #ff9ba0; }
   .btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; transition: translate .15s, box-shadow .15s; }
   .btn:hover { translate: 0 -2px; }
   .btn-main, .btn-main:hover { color: var(--color-navy); }
