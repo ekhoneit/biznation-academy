@@ -1,0 +1,50 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import { authClient } from "@/lib/auth-client";
+import type { SiteContent } from "@/lib/default-content";
+import type { LeadPage } from "@/lib/leads";
+import type { SettingsView } from "@/lib/settings";
+import { Editor } from "./editor";
+import { Leads } from "./leads";
+import { Security } from "./security";
+import { Settings } from "./settings";
+
+const tabs = { leads: "Leads", content: "পেজ এডিট", settings: "সেটিংস", security: "নিরাপত্তা" };
+export type Notify = (text: string, bad?: boolean) => void;
+
+export function Dashboard(props: {
+  leads: LeadPage; content: SiteContent; version: number; settings: SettingsView; email: string; twoFactor: boolean;
+}) {
+  const [tab, setTab] = useState<keyof typeof tabs>("leads");
+  const [toast, setToast] = useState<{ text: string; bad: boolean } | null>(null);
+  const notify = useCallback<Notify>((text, bad = false) => setToast({ text, bad }), []);
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(null), toast.bad ? 7000 : 3000);
+    return () => clearTimeout(id);
+  }, [toast]);
+
+  return (
+    <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-4 text-base">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-heading text-[24px]">অ্যাডমিন প্যানেল</h1>
+        <div className="flex items-center gap-2">
+          <a href="/" target="_blank" className="small-btn">সাইট দেখুন</a>
+          <button className="small-btn" onClick={async () => { await authClient.signOut(); location.reload(); }}>লগআউট</button>
+        </div>
+      </header>
+      <nav className="mb-6 flex gap-1 overflow-x-auto border-b border-line">
+        {(Object.keys(tabs) as (keyof typeof tabs)[]).map((key) => (
+          <button key={key} onClick={() => setTab(key)} aria-current={tab === key ? "page" : undefined}
+            className={`whitespace-nowrap border-b-2 px-4 py-2.5 font-semibold ${tab === key ? "border-gold text-gold" : "border-transparent text-muted hover:text-white"}`}>{tabs[key]}</button>
+        ))}
+      </nav>
+      {/* Tab bodlaleo unsaved lekha jeno na haray, tai shob mounted thake */}
+      <div hidden={tab !== "leads"}><Leads initial={props.leads} notify={notify} active={tab === "leads"} /></div>
+      <div hidden={tab !== "content"}><Editor initial={props.content} initialVersion={props.version} notify={notify} /></div>
+      <div hidden={tab !== "settings"}><Settings initial={props.settings} notify={notify} /></div>
+      <div hidden={tab !== "security"}><Security email={props.email} enabled={props.twoFactor} notify={notify} /></div>
+      {toast && <div role="status" className={`fixed bottom-5 left-1/2 z-[70] w-max max-w-[92vw] -translate-x-1/2 rounded-xl border px-5 py-3 font-semibold ${toast.bad ? "border-alert bg-danger-bg text-danger-soft" : "border-gold bg-gold-bg text-gold"}`}>{toast.text}</div>}
+    </div>
+  );
+}
