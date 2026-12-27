@@ -6,6 +6,6 @@ export function trackLead(pixelId: string, eventId: unknown, lead: { name: strin
   if (!fbq || !pixelId || typeof eventId !== "string") return;
   try {
     fbq("init", pixelId, matchData(lead));
-    fbq("trackSingle", pixelId, "Lead", {}, { eventID: eventId });
+    fbq("track", "Lead", {}, { eventID: eventId });
   } catch (error) { console.error("[pixel]", error); }
 }
