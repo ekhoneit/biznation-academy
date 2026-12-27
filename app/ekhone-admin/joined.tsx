@@ -38,7 +38,7 @@ export function JoinedCheck({ notify, onDone }: { notify: Notify; onDone: () => 
     <div className="mb-5 rounded-xl border-2 border-flame bg-page-card p-4">
       <h2 className="font-heading text-[20px]">কে গ্রুপে জয়েন হয়েছে</h2>
       <div className="mt-2 flex flex-col gap-3">
-        <p className="text-[15px] text-muted">WhatsApp গ্রুপের chat export ফাইলটি দিন। যারা জয়েন হয়েছে তাদের পাশে নিজে নিজে টিক উঠবে। ফাইলটি সেভ হয় না, শুধু মিলিয়ে দেখা হয়।</p>
+        <p className="text-[15px] text-muted">WhatsApp গ্রুপের chat export ফাইলটি দিন। যারা জয়েন হয়েছে তাদের পাশে নিজে নিজে Joined দেখাবে। ফাইলটি সেভ হয় না, শুধু মিলিয়ে দেখা হয়।</p>
         <label className={`main-btn inline-flex cursor-pointer items-center self-start focus-within:outline-2 focus-within:outline-navy ${busy ? "pointer-events-none opacity-50" : ""}`}>{busy ? "মিলানো হচ্ছে..." : "Export ফাইল আপলোড করুন"}
           <input type="file" accept=".txt,.md,text/plain" className="sr-only" disabled={busy} onChange={async (e) => {
             const input = e.target, file = input.files?.[0];
@@ -53,7 +53,7 @@ export function JoinedCheck({ notify, onDone }: { notify: Notify; onDone: () => 
             {result.unmatched.map((u, i) => (
               <li key={`${u.who}${u.at}`} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[15px]">
                 <span className="font-semibold">{u.who}</span>{u.at && <span className="text-muted">{time(u.at)}</span>}
-                {u.leads.length ? <><span className="text-muted">সম্ভবত:</span>{u.leads.map((l) => <button key={l.id} className="small-btn" disabled={busy} onClick={() => pick(i, l.id, u.at)}>✓ {l.name} · {l.phone}</button>)}</>
+                {u.leads.length ? <><span className="text-muted">সম্ভবত:</span>{u.leads.map((l) => <button key={l.id} className="small-btn" disabled={busy} onClick={() => confirm(`${u.who} = ${l.name} (${l.phone})? Joined হিসেবে সেভ হবে।`) && pick(i, l.id, u.at)}>✓ {l.name} · {l.phone}</button>)}</>
                   : <span className="text-muted">কাছাকাছি সময়ের কোনো lead নেই</span>}
               </li>
             ))}

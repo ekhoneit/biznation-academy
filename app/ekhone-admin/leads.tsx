@@ -11,6 +11,13 @@ const reminder = (lead: Lead, groupUrl: string) => `https://wa.me/88${lead.phone
 
 const time = (value: string) => new Date(value).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", dateStyle: "medium", timeStyle: "short" });
 
+function GroupPill({ lead }: { lead: Lead }) {
+  const [text, at, color] = lead.joined_at ? ["✓ Joined", lead.joined_at, "border-[#0b7a3b] bg-[#0b7a3b] text-white"]
+    : lead.clicked_at ? ["Click করেছে", lead.clicked_at, "border-[#0b7a3b] bg-[#e7f6ec] text-[#0b7a3b]"]
+    : ["Click করেনি", null, "border-alert bg-danger-bg text-danger-soft"];
+  return <span title={at ? time(at) : undefined} className={`inline-block rounded-full border px-3 py-0.5 text-sm font-semibold ${color}`}>{text}</span>;
+}
+
 export function Leads({ initial, groupUrl, notify, active }: { initial: LeadPage; groupUrl: string; notify: Notify; active: boolean }) {
   const [data, setData] = useState(initial);
   const [search, setSearch] = useState("");
@@ -54,10 +61,6 @@ export function Leads({ initial, groupUrl, notify, active }: { initial: LeadPage
     (d) => ({ ...d, leads: d.leads.map((l) => (l.id === lead.id ? { ...l, contacted: !lead.contacted } : l)) }),
     () => api(`leads/${lead.id}`, { method: "PATCH", json: { contacted: !lead.contacted } }),
   );
-  const toggleJoined = (lead: Lead) => change(
-    (d) => ({ ...d, leads: d.leads.map((l) => (l.id === lead.id ? { ...l, joined_at: lead.joined_at ? null : new Date().toISOString() } : l)) }),
-    () => api(`leads/${lead.id}`, { method: "PATCH", json: { joined: !lead.joined_at } }),
-  );
   const remove = (lead: Lead) => confirm(`"${lead.name}" (${lead.phone}) চিরতরে মুছে ফেলবেন?`) && change(
     (d) => ({ ...d, total: d.total - 1, leads: d.leads.filter((l) => l.id !== lead.id) }),
     () => api(`leads/${lead.id}`, { method: "DELETE" }),
@@ -89,9 +92,8 @@ export function Leads({ initial, groupUrl, notify, active }: { initial: LeadPage
                   <td className="px-4 py-2.5" title={`শেষ সাবমিট: ${time(lead.last_submitted_at)}`}>{lead.submit_count} বার</td>
                   <td className="whitespace-nowrap px-4 py-2.5 text-muted">{time(lead.created_at)}</td>
                   <td className="whitespace-nowrap px-4 py-2.5">
-                    <label className="flex items-center gap-2"><input type="checkbox" className="size-5 accent-flame" checked={!!lead.joined_at} onChange={() => toggleJoined(lead)} aria-label={`${lead.name}: গ্রুপে জয়েন হয়েছে`} />
-                      {lead.joined_at ? <b title={time(lead.joined_at)}>Joined</b> : lead.clicked_at ? <span title={time(lead.clicked_at)}>Click করেছে</span> : <span className="text-muted">Click করেনি</span>}</label>
-                    {!lead.joined_at && groupUrl && <a href={reminder(lead, groupUrl)} target="_blank" rel="noopener noreferrer" className="text-sm">Reminder পাঠান</a>}
+                    <GroupPill lead={lead} />
+                    {!lead.joined_at && groupUrl && <a href={reminder(lead, groupUrl)} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm">Reminder পাঠান</a>}
                   </td>
                   <td className="px-4 py-2.5"><label className="flex items-center gap-2"><input type="checkbox" className="size-5 accent-flame" checked={lead.contacted} onChange={() => toggle(lead)} aria-label={`${lead.name}: যোগাযোগ করা হয়েছে`} />{lead.contacted ? "হয়েছে" : ""}</label></td>
                   <td className="px-4 py-2.5"><button className="text-alert hover:underline" onClick={() => remove(lead)}>মুছুন</button></td>
