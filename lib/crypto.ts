@@ -26,8 +26,8 @@ export const leadEventId = (phone: string, secret: string) =>
   `lead.${createHmac("sha256", derive(secret, "meta-lead")).update(phone).digest("hex").slice(0, 32)}`;
 
 /** Form submit-er proman: eta chara WhatsApp page khule na. */
-export function createPass(secret: string, seconds: number, now = Date.now()): string {
-  const value = `${now + seconds * 1000}.${randomBytes(9).toString("base64url")}`;
+export function createPass(secret: string, seconds: number, leadId: bigint | string, now = Date.now()): string {
+  const value = `${now + seconds * 1000}.${leadId}`;
   return `${value}.${mac(value, secret)}`;
 }
 
@@ -37,4 +37,10 @@ export function checkPass(pass: string | undefined, secret: string, now = Date.n
   const expected = Buffer.from(mac(`${parts[0]}.${parts[1]}`, secret));
   const given = Buffer.from(parts[2]);
   return given.length === expected.length && timingSafeEqual(given, expected) && Number(parts[0]) > now;
+}
+
+/** Pass ta kon lead-er. Purono dhoroner pass-e id nai, tokhon null. */
+export function passLead(pass: string | undefined, secret: string, now = Date.now()): string | null {
+  const id = pass?.split(".")[1] ?? "";
+  return checkPass(pass, secret, now) && /^\d{1,18}$/.test(id) ? id : null;
 }

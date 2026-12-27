@@ -25,18 +25,20 @@ export async function POST(request: Request) {
   const { name, phone, email, website } = parsed.data;
   if (website) return json({ error: "আবার চেষ্টা করুন" }, 400);
 
+  let leadId: bigint;
   try {
-    await db().lead.upsert({
+    ({ id: leadId } = await db().lead.upsert({
       where: { phone },
       create: { phone, name, email },
       update: { name, email, submit_count: { increment: 1 }, last_submitted_at: new Date() },
-    });
+      select: { id: true },
+    }));
   } catch (error) {
     console.error("[join]", error);
     return json({ error: "সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।" }, 500);
   }
 
-  (await cookies()).set("academy_join", createPass(env.authSecret, 3600), {
+  (await cookies()).set("academy_join", createPass(env.authSecret, 3600, leadId), {
     httpOnly: true, sameSite: "lax", secure: env.appUrl.startsWith("https://"), path: "/join", maxAge: 3600,
   });
 

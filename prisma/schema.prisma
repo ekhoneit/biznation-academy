@@ -38,6 +38,8 @@ model Lead {
   contacted         Boolean  @default(false)
   created_at        DateTime @default(now()) @db.Timestamptz
   last_submitted_at DateTime @default(now()) @db.Timestamptz
+  clicked_at        DateTime? @db.Timestamptz
+  joined_at         DateTime? @db.Timestamptz
 
   @@index([created_at(sort: Desc), id(sort: Desc)], map: "leads_created_at_idx")
   @@map("leads")

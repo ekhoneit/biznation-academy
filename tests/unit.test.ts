@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { conform, blank, hasText } from "../lib/conform.ts";
-import { checkPass, createPass, decrypt, encrypt, leadEventId } from "../lib/crypto.ts";
+import { checkPass, createPass, decrypt, encrypt, leadEventId, passLead } from "../lib/crypto.ts";
 import { defaultContent } from "../lib/default-content.ts";
 import { lastGood } from "../lib/last-good.ts";
 import { csvCell, leadSchema, normalizePhone } from "../lib/lead.ts";
 import { matchData } from "../lib/match.ts";
 import { clickId, leadEvent, sendToMeta } from "../lib/meta.ts";
 import { extraLeft, split } from "../lib/timer.ts";
+import { likely, readExport } from "../lib/whatsapp.ts";
 import { sectionLabels } from "../lib/labels.ts";
 
 test("phone-er shob format ek hoy", () => {
@@ -25,9 +26,11 @@ test("encryption: thik key-te khule, onno key/nam/change-e na", () => {
 });
 
 test("join pass: nokol ba purono hole bad", () => {
-  const pass = createPass("s", 60, 1000);
+  const pass = createPass("s", 60, 42n, 1000);
   assert.equal(checkPass(pass, "s", 2000), true);
   assert.equal(checkPass(pass, "other", 2000), false);
+  assert.equal(passLead(pass, "s", 2000), "42");
+  assert.equal(passLead(pass.replace(".42.", ".43."), "s", 2000), null);
   assert.equal(checkPass(pass, "s", 62_000), false);
   assert.equal(checkPass(pass.replace(/^\d+/, "99999999999999"), "s", 2000), false);
   assert.equal(checkPass(undefined, "s"), false);
@@ -90,6 +93,22 @@ test("Meta pathano: network somossay abar try, vul token-e na", async (t) => {
   replies.push(() => Response.json({ error: { message: "bad token" } }, { status: 400 }));
   assert.equal(await sendToMeta("1", "tok", event, undefined, [1, 1]), "bad token");
   assert.equal(mock.mock.callCount(), 4);
+});
+
+test("WhatsApp export: ke group-e ache", () => {
+  const md = readExport("## December 26, 2026\n[3:46 PM] __Boss added You__\n[3:50 PM] __+880 1700-000001 joined via invite link__\n[4:00 PM] __@some.user joined via invite link__\n[5:55 PM] __Boss added +880 1700-000002 and +966 57 000 0000__\n[6:00 PM] Rahim: +880 1700-000009 joined via invite link\n[7:00 PM] __+880 1700-000002 left__\n## December 27, 2026\n[12:04 AM] __+880 1700-000003 joined via invite link__");
+  assert.deepEqual(md.joined, [
+    { who: "+880 1700-000001", phone: "01700000001", at: "2026-12-26T09:50:00.000Z" },
+    { who: "@some.user", phone: null, at: "2026-12-26T10:00:00.000Z" },
+    { who: "+966 57 000 0000", phone: null, at: "2026-12-26T11:55:00.000Z" },
+    { who: "+880 1700-000003", phone: "01700000003", at: "2026-12-26T18:04:00.000Z" },
+  ]);
+  assert.deepEqual(md.left, ["01700000002"]);
+  const android = readExport("26/12/2026, 3:50\u202fpm - \u200e+880 1700-000001 joined using a group link.\n26/12/2026, 3:51 pm - Rahim: X joined using a group link.");
+  assert.deepEqual(android.joined, [{ who: "+880 1700-000001", phone: "01700000001", at: "2026-12-26T09:50:00.000Z" }]);
+  assert.equal(readExport("[12/26/26, 3:50:12 PM] My Group: \u200e+880 1700-000001 joined using this group's invite link").joined[0].at, "2026-12-26T09:50:00.000Z");
+  const at = "2026-12-26T10:00:00.000Z", t = Date.parse(at);
+  assert.deepEqual(likely(at, [{ n: 1, times: [t - 25 * 60_000] }, { n: 2, times: [t - 60_000] }, { n: 3, times: [t + 30_000] }, { n: 4, times: [t + 90_000] }]).map((l) => l.n), [3, 2]);
 });
 
 test("CSV formula cholbe na", () => {

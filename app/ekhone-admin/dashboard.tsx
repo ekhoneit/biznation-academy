@@ -42,7 +42,7 @@ export function Dashboard(props: {
         ))}
       </nav>
       {/* Tab bodlaleo unsaved lekha jeno na haray, tai shob mounted thake */}
-      <div hidden={tab !== "leads"}><Leads initial={props.leads} notify={notify} active={tab === "leads"} /></div>
+      <div hidden={tab !== "leads"}><Leads initial={props.leads} groupUrl={props.settings.whatsappUrl} notify={notify} active={tab === "leads"} /></div>
       <div hidden={tab !== "content"}><Editor initial={props.content} initialVersion={props.version} notify={notify} /></div>
       <div hidden={tab !== "settings"}><Settings initial={props.settings} notify={notify} onSaved={() => setHasLink(true)} /></div>
       <div hidden={tab !== "security"}><Security email={props.email} enabled={props.twoFactor} notify={notify} /></div>
