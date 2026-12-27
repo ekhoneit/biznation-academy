@@ -12,8 +12,8 @@ export function JoinedCheck({ notify, onDone }: { notify: Notify; onDone: () => 
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<JoinResult | null>(null);
 
-  async function check() {
-    const found = readExport(text); // Chat browser-ei pora hoy, server-e sudhu join list jay
+  async function check(input: string) {
+    const found = readExport(input); // Chat browser-ei pora hoy, server-e sudhu join list jay
     if (!found.joined.length) return notify("এই লেখায় কারো join হওয়ার তথ্য পাওয়া যায়নি", true);
     setBusy(true);
     try {
@@ -35,13 +35,18 @@ export function JoinedCheck({ notify, onDone }: { notify: Notify; onDone: () => 
   }
 
   return (
-    <details className="mb-4 rounded-xl border border-line bg-page-card p-4">
-      <summary className="cursor-pointer font-semibold">গ্রুপে কে জয়েন হয়েছে মিলিয়ে দেখুন</summary>
-      <div className="mt-4 flex flex-col gap-3">
-        <p className="text-[15px] text-muted">WhatsApp গ্রুপের chat export করে ফাইলটি দিন, অথবা লেখাটা নিচে পেস্ট করুন। customer-এর মেসেজ সেভ হয় না।</p>
-        <input type="file" accept=".txt,.md,text/plain" aria-label="Export ফাইল" className="text-[15px]" onChange={async (e) => { const file = e.target.files?.[0]; if (file) setText(await file.text()); }} />
-        <textarea className="field" rows={4} aria-label="Export লেখা" value={text} onChange={(e) => setText(e.target.value)} />
-        <button className="main-btn self-start" disabled={busy || !text.trim()} onClick={check}>মিলিয়ে দেখুন</button>
+    <div className="mb-5 rounded-xl border-2 border-flame bg-page-card p-4">
+      <h2 className="font-heading text-[20px]">কে গ্রুপে জয়েন হয়েছে</h2>
+      <div className="mt-2 flex flex-col gap-3">
+        <p className="text-[15px] text-muted">WhatsApp গ্রুপের chat export ফাইলটি দিন। যারা জয়েন হয়েছে তাদের পাশে নিজে নিজে টিক উঠবে। ফাইলটি সেভ হয় না, শুধু মিলিয়ে দেখা হয়।</p>
+        <label className={`main-btn inline-flex cursor-pointer items-center self-start focus-within:outline-2 focus-within:outline-navy ${busy ? "pointer-events-none opacity-50" : ""}`}>{busy ? "মিলানো হচ্ছে..." : "Export ফাইল আপলোড করুন"}
+          <input type="file" accept=".txt,.md,text/plain" className="sr-only" disabled={busy} onChange={async (e) => {
+            const input = e.target, file = input.files?.[0];
+            if (file) await check(await file.text());
+            input.value = ""; // ek-i file abar dewa jabe
+          }} /></label>
+        <textarea className="field" rows={2} aria-label="Export লেখা" placeholder="অথবা export-এর লেখা এখানে পেস্ট করুন" value={text} onChange={(e) => setText(e.target.value)} />
+        <button className="small-btn self-start" disabled={busy || !text.trim()} onClick={() => check(text)}>মিলিয়ে দেখুন</button>
         {result && <p role="status" className="font-semibold">গ্রুপে {result.group} জন। Lead-এর সাথে মিলেছে {result.matched} জন, মেলেনি {result.unmatched.length} জন।</p>}
         {!!result?.unmatched.length && (
           <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-page">
@@ -55,6 +60,6 @@ export function JoinedCheck({ notify, onDone }: { notify: Notify; onDone: () => 
           </ul>
         )}
       </div>
-    </details>
+    </div>
   );
 }
