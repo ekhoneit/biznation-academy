@@ -3,10 +3,12 @@ import { connection } from "next/server";
 import { Countdown, CountdownBar } from "@/components/countdown";
 import { JoinForm } from "@/components/join-form";
 import { Photo, photoUrl } from "@/components/photo";
+import { Pixel } from "@/components/pixel";
 import { Rich } from "@/components/rich";
 import { hasText } from "@/lib/conform";
 import { getContent } from "@/lib/content";
 import { env } from "@/lib/env";
+import { pixelId } from "@/lib/settings";
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
@@ -66,7 +68,7 @@ function Portrait({ src, glow, height, alt }: { src: string; glow: string; heigh
 
 export default async function Page() {
   await connection();
-  const c = await getContent();
+  const [c, pixel] = await Promise.all([getContent(), pixelId()]);
   const logo = (className: string, eager = false) => <Photo src={c.brand.logoImage} width={192} alt={c.brand.name} eager={eager} className={`object-contain ${className}`} />;
 
   const days = c.learn.days.filter(hasText), quiz = c.quiz.items.filter(hasText);
@@ -119,6 +121,7 @@ export default async function Page() {
 
   return (
     <>
+      <Pixel id={pixel} />
       <div className="no-gaps sticky top-0 z-50 flex items-center justify-center gap-x-3.5 overflow-hidden whitespace-nowrap bg-slate-gradient px-3 py-[5px] text-center text-sm font-semibold leading-[1.4] text-white">
         <CountdownBar clock={c.countdown} />
       </div>
@@ -342,7 +345,7 @@ export default async function Page() {
             {hasText([c.offer.cardItem, c.brand.regularPrice]) && <div className="flex justify-between gap-3 border-y border-line py-4"><span><Rich text={c.offer.cardItem} /></span>{c.brand.regularPrice && <s className="whitespace-nowrap text-dim"><Rich text={c.brand.regularPrice} /></s>}</div>}
             <div className="mb-2 mt-5 text-center"><div className="text-muted"><Rich text={c.offer.giftNote} /></div><div className="font-heading text-[56px] leading-[1.05] text-flame-deep"><Rich text={c.brand.offerPrice} /></div></div>
             <div id="offer" className="mb-5 mt-3 scroll-mt-14"><Countdown clock={c.countdown} box="w-[72px] py-2.5" /></div>
-            <JoinForm text={c.offer} />
+            <JoinForm text={c.offer} pixelId={pixel} />
             {c.offer.safeNote && <p className="mt-3.5 flex items-center justify-center gap-2 text-center text-[15px] text-soft"><Icon name="lock" className="text-flame-deep" /><Rich text={c.offer.safeNote} /></p>}
           </div>
         </section>

@@ -14,7 +14,7 @@ npm run setup                    # database password din: table, .env ar admin a
 npm run dev                      # http://localhost:3000
 ```
 
-Admin panel-e login kore **নিরাপত্তা** theke 2FA chalu korun, tarpor **সেটিংস**-e WhatsApp link din.
+Admin panel-e login kore **নিরাপত্তা** theke 2FA chalu korun, tarpor **সেটিংস**-e WhatsApp link, Meta Pixel ID ar Conversions API token din.
 Chobi upload-er jonno `.env`-e `CLOUDINARY_CLOUD_NAME` ar `CLOUDINARY_UPLOAD_PRESET` (Unsigned preset) lage.
 Password vule gele: `npm run admin:reset`.
 

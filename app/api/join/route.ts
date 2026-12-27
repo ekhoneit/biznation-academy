@@ -1,10 +1,14 @@
 import { cookies } from "next/headers";
-import { createPass } from "@/lib/crypto";
+import { after } from "next/server";
+import { createPass, leadEventId } from "@/lib/crypto";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { body, clientIp, json, sameOrigin } from "@/lib/guard";
 import { leadSchema } from "@/lib/lead";
+import { leadEvent, sendToMeta } from "@/lib/meta";
 import { allow } from "@/lib/redis";
+import { getSetting } from "@/lib/settings";
+import { visitOf } from "@/lib/visit";
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return json({ error: "অনুরোধটি গ্রহণ করা যায়নি" }, 403);
@@ -35,5 +39,16 @@ export async function POST(request: Request) {
   (await cookies()).set("academy_join", createPass(env.authSecret, 3600), {
     httpOnly: true, sameSite: "lax", secure: env.appUrl.startsWith("https://"), path: "/join", maxAge: 3600,
   });
-  return json({ ok: true });
+
+  // Lead save howar por-i event. Meta slow thakleo customer wait kore na.
+  const eventId = leadEventId(phone, env.authSecret);
+  const event = leadEvent({ name, phone, email }, eventId, await visitOf(request));
+  after(async () => {
+    try {
+      const [pixel, token] = await Promise.all([getSetting("pixelId"), getSetting("capiToken")]);
+      const failed = pixel && token ? await sendToMeta(pixel, token, event) : null;
+      if (failed) console.error("[meta]", failed);
+    } catch (error) { console.error("[meta]", error); }
+  });
+  return json({ ok: true, eventId });
 }

@@ -21,6 +21,10 @@ export function decrypt(packed: string, secret: string, name: string): string {
 const mac = (value: string, secret: string) =>
   createHmac("sha256", derive(secret, "join-pass")).update(value).digest("base64url");
 
+/** Ek phone = ek id: keu bar bar submit korleo Meta 48 ghontay ekta Lead dhore. Id theke phone ber kora jay na. */
+export const leadEventId = (phone: string, secret: string) =>
+  `lead.${createHmac("sha256", derive(secret, "meta-lead")).update(phone).digest("hex").slice(0, 32)}`;
+
 /** Form submit-er proman: eta chara WhatsApp page khule na. */
 export function createPass(secret: string, seconds: number, now = Date.now()): string {
   const value = `${now + seconds * 1000}.${randomBytes(9).toString("base64url")}`;

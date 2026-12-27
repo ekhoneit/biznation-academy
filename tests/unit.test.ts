@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { conform, blank, hasText } from "../lib/conform.ts";
-import { checkPass, createPass, decrypt, encrypt } from "../lib/crypto.ts";
+import { checkPass, createPass, decrypt, encrypt, leadEventId } from "../lib/crypto.ts";
 import { defaultContent } from "../lib/default-content.ts";
 import { lastGood } from "../lib/last-good.ts";
 import { csvCell, leadSchema, normalizePhone } from "../lib/lead.ts";
+import { matchData } from "../lib/match.ts";
+import { clickId, leadEvent, sendToMeta } from "../lib/meta.ts";
 import { extraLeft, split } from "../lib/timer.ts";
 import { sectionLabels } from "../lib/labels.ts";
 
@@ -56,6 +58,38 @@ test("countdown: bhag ar loop thik", () => {
   assert.equal(extraLeft(5, 0), null);
   assert.throws(() => conform({ hoursNumber: "5" }, { hoursNumber: "-1" }, true));
   assert.equal(conform({ hoursNumber: "5" }, { hoursNumber: "" }).hoursNumber, "5");
+});
+
+test("Meta Lead: format, hash ar click id thik", () => {
+  assert.deepEqual(matchData({ name: "Md. Rakib  Hasan", phone: "01712345678", email: "a@b.co" }),
+    { em: "a@b.co", ph: "8801712345678", fn: "md", ln: "hasan", country: "bd" });
+  assert.deepEqual(matchData({ name: "রাকিব", phone: "01712345678", email: "a@b.co" }).fn, "রাকিব");
+  const visit = { url: "https://x.y/?fbclid=AbC", ip: "1.2.3.4", agent: "UA", fbp: "fb.1.1596403881668.1116446470" };
+  const event = leadEvent({ name: "John Smith", phone: "01712345678", email: "john_smith@gmail.com" }, "e1", visit, 5_000);
+  const data = event.user_data as Record<string, unknown>;
+  assert.deepEqual(data.em, ["62a14e44f765419d10fea99367361a727c12365e2520f32218d505ed9aa0f62f"]); // Meta docs-er udahoron
+  assert.equal(data.fbc, "fb.1.5000.AbC");
+  assert.equal(data.fbp, visit.fbp);
+  assert.equal(event.event_time, 5);
+  assert.doesNotMatch(JSON.stringify(event), /01712345678|john_smith/);
+  assert.equal(clickId("https://x.y/", "fb.1.9.Old"), "fb.1.9.Old");
+  assert.equal(clickId("https://x.y/?fbclid=Old", "fb.1.9.Old"), "fb.1.9.Old");
+  assert.equal(clickId("https://x.y/?fbclid=New", "fb.1.9.Old", 7), "fb.1.7.New");
+  assert.equal("client_ip_address" in leadEvent({ name: "ab", phone: "01712345678", email: "a@b.co" }, "e", { ...visit, ip: "unknown" }).user_data, false);
+  assert.equal(leadEventId("01712345678", "s"), leadEventId("01712345678", "s"));
+  assert.notEqual(leadEventId("01712345678", "s"), leadEventId("01712345679", "s"));
+});
+
+test("Meta pathano: network somossay abar try, vul token-e na", async (t) => {
+  const event = leadEvent({ name: "ab", phone: "01712345678", email: "a@b.co" }, "e1", { url: "https://x.y/", ip: "", agent: null });
+  const replies: (() => Response)[] = [];
+  const mock = t.mock.method(globalThis, "fetch", async () => replies.shift()!());
+  replies.push(() => { throw new Error("net"); }, () => new Response("", { status: 503 }), () => Response.json({ events_received: 1 }));
+  assert.equal(await sendToMeta("1", "tok", event, undefined, [1, 1]), null);
+  assert.equal(mock.mock.callCount(), 3);
+  replies.push(() => Response.json({ error: { message: "bad token" } }, { status: 400 }));
+  assert.equal(await sendToMeta("1", "tok", event, undefined, [1, 1]), "bad token");
+  assert.equal(mock.mock.callCount(), 4);
 });
 
 test("CSV formula cholbe na", () => {

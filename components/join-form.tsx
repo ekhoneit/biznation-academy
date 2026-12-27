@@ -1,20 +1,23 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { leadSchema } from "@/lib/lead";
+import { trackLead } from "@/lib/track";
 import { Rich } from "./rich";
 import type { SiteContent } from "@/lib/default-content";
 
 type Name = "name" | "phone" | "email";
 
-export function JoinForm({ text }: { text: SiteContent["offer"] }) {
+export function JoinForm({ text, pixelId }: { text: SiteContent["offer"]; pixelId: string }) {
   const router = useRouter();
   const [errors, setErrors] = useState<Partial<Record<Name | "form", string>>>({});
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // druto double click-e button bondho howar agei 2nd submit atkay
   useEffect(() => router.prefetch("/privacy"), [router]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending.current) return;
     const data = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
     const parsed = leadSchema.safeParse(data);
     if (!parsed.success) {
@@ -26,17 +29,22 @@ export function JoinForm({ text }: { text: SiteContent["offer"] }) {
     }
     setErrors({});
     setBusy(true);
+    sending.current = true;
     try {
       const response = await fetch("/api/join", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
       });
-      if (response.ok) return router.push("/join");
       const result = await response.json().catch(() => ({}));
+      if (response.ok) {
+        trackLead(pixelId, result.eventId, parsed.data);
+        return router.push("/join");
+      }
       setErrors(result.fields ?? { form: result.error ?? "সমস্যা হয়েছে। আবার চেষ্টা করুন।" });
     } catch {
       setErrors({ form: "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।" });
     }
     setBusy(false);
+    sending.current = false;
   }
 
   const field = (name: Name, label: string, placeholder: string, props: React.InputHTMLAttributes<HTMLInputElement>, note?: string) => (
