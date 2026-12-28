@@ -45,7 +45,7 @@ export function Mail({ groupUrl, email, active, notify }: { groupUrl: string; em
 
   const shown = useMemo(() => (view?.people ?? []).filter((p) => groups[group][1](p) && mailed[status][1](p)), [view, group, status]);
   const free = shown.filter((p) => !p.off);
-  const limit = Math.min(MAX, view?.credits ?? MAX);
+  const limit = Math.min(MAX, view?.left ?? 0, view?.credits ?? MAX);
   // Filter bodlale lukiye thaka keu jeno mail na pay
   const chosen = free.filter((p) => picked.has(p.id));
 
@@ -78,7 +78,7 @@ export function Mail({ groupUrl, email, active, notify }: { groupUrl: string; em
         <p className="text-[15px] text-muted">WhatsApp লিংক আলাদা লাইনে থাকলে সবুজ বাটন হবে। **লেখা** দিলে বোল্ড হবে। নিচে ইমেইল বন্ধ করার লিংক নিজে নিজে যোগ হয়।</p>
         <div className="flex flex-wrap gap-2">
           <input className="field max-w-[300px]" type="email" aria-label="টেস্ট ইমেইল" value={testTo} onChange={(e) => setTestTo(e.target.value)} />
-          <button className="small-btn" disabled={busy || !view.hasKey || !testTo} onClick={() => post({ to: testTo.trim() }, () => { notify("টেস্ট ইমেইল পাঠানো হয়েছে"); load(); })}>নিজেকে টেস্ট পাঠান</button>
+          <button className="small-btn" disabled={busy || !view.hasKey || !testTo || limit === 0} onClick={() => post({ to: testTo.trim() }, () => { notify("টেস্ট ইমেইল পাঠানো হয়েছে"); load(); })}>নিজেকে টেস্ট পাঠান</button>
           <button className="small-btn" disabled={busy} onClick={() => confirm("লেখা আগের মতো করবেন?") && edit({ subject: mailSubject, text: mailText(groupUrl) })}>শুরুর লেখা ফেরত আনুন</button>
         </div>
       </section>
@@ -97,8 +97,7 @@ export function Mail({ groupUrl, email, active, notify }: { groupUrl: string; em
           <input className="field max-w-[100px]" type="number" min={1} max={MAX} aria-label="কত জন" value={count} onChange={(e) => setCount(e.target.value)} />
           <button className="small-btn" onClick={() => setPicked(new Set(free.slice(0, Math.max(0, Math.min(limit, Math.trunc(Number(count)) || 0))).map((p) => p.id)))}>জন সিলেক্ট করুন</button>
           <button className="small-btn" disabled={!chosen.length} onClick={() => setPicked(new Set())}>সব বাদ দিন</button>
-          {view.noQuota && <span className="text-[15px] text-muted">আজ কয়টি বাকি তা এই API key দিয়ে দেখা যায় না। Free plan-এ দিনে ৩০০টি।</span>}
-          {view.credits !== null && <span className="text-[15px] text-muted">Brevo-তে আজ বাকি: {view.credits}টি</span>}
+          <span className="text-[15px] text-muted">২৪ ঘণ্টায় সর্বোচ্চ ৩০০টি। এখন বাকি: <b>{limit}টি</b></span>
         </div>
         {shown.length === 0 ? <p className="rounded-xl border border-line bg-page p-6 text-center text-muted">কেউ নেই</p> : (
           <div className="max-h-[480px] overflow-auto rounded-xl border border-line bg-page">
@@ -122,8 +121,9 @@ export function Mail({ groupUrl, email, active, notify }: { groupUrl: string; em
             </table>
           </div>
         )}
+        {limit === 0 && <p role="alert" className="rounded-xl border border-alert bg-danger-bg p-4 font-semibold text-danger-soft">৩০০টি ইমেইলের সীমা শেষ, তাই পাঠানো বন্ধ আছে।{view.nextAt && ` আবার পাঠানো যাবে: ${day(view.nextAt)}`}</p>}
         <button className="main-btn self-start" disabled={busy || !view.hasKey || !chosen.length || chosen.length > limit} onClick={send}>{busy ? "পাঠানো হচ্ছে..." : `${chosen.length} জনকে ইমেইল পাঠান`}</button>
-        {chosen.length > limit && <p className="text-alert">একবারে সর্বোচ্চ {limit} জন।</p>}
+        {limit > 0 && chosen.length > limit && <p className="text-alert">একবারে সর্বোচ্চ {limit} জন।</p>}
       </section>
     </div>
   );

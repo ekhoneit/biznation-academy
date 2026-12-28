@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mailOffToken } from "./crypto";
 import { db } from "./db";
 import { env } from "./env";
+import { mailRoom, release, reserve } from "./mail-limit";
 import { mailBody } from "./mail-text";
 import { getSetting } from "./settings";
 
@@ -10,7 +11,7 @@ const API = "https://api.brevo.com/v3";
 const sender = { email: "info@biznationbd.com", name: "Biznation Academy" };
 
 export type Person = { id: string; name: string; email: string; joined: boolean; clicked: boolean; sentAt: string | null; off: boolean };
-export type MailView = { people: Person[]; hasKey: boolean; credits: number | null; problem: string | null; noQuota?: boolean };
+export type MailView = { people: Person[]; hasKey: boolean; credits: number | null; problem: string | null; left: number; nextAt: string | null };
 type Send = { sent: number; warning?: string } | { error: string };
 
 /** `sure: false` = gese kina jana jay nai (network kete geche) */
@@ -31,10 +32,10 @@ async function brevo(key: string, path: string, payload?: unknown): Promise<{ ok
 }
 
 /** Free plan-e aj ar koyta mail baki. Onno plan-e ba na jana gele null. */
-async function quota(key: string): Promise<{ credits: number | null; problem: string | null; noQuota?: boolean }> {
+async function quota(key: string): Promise<{ credits: number | null; problem: string | null }> {
   const result = await brevo(key, "/account");
   // Shimito permission-er key: baki koyta jana jay na, kintu mail pathano jay
-  if (!result.ok && result.sure && /not authorized for resource/i.test(result.reason)) return { credits: null, problem: null, noQuota: true };
+  if (!result.ok && result.sure && /not authorized for resource/i.test(result.reason)) return { credits: null, problem: null };
   if (!result.ok) return { credits: null, problem: result.reason };
   const plans = Array.isArray(result.data.plan) ? (result.data.plan as { type?: string; credits?: number }[]) : [];
   const free = plans.find((p) => p.type === "free");
@@ -42,10 +43,11 @@ async function quota(key: string): Promise<{ credits: number | null; problem: st
 }
 
 export async function mailView(): Promise<MailView> {
-  const [leads, log, key] = await Promise.all([
+  const [leads, log, key, room] = await Promise.all([
     db().lead.findMany({ orderBy: [{ created_at: "desc" }, { id: "desc" }], select: { id: true, name: true, email: true, joined_at: true, clicked_at: true } }),
     db().mailLog.findMany({ select: { email: true, sent_at: true, off_at: true } }),
     getSetting("brevoKey"),
+    mailRoom(),
   ]);
   const logs = new Map(log.map((l) => [l.email, l]));
   const people = new Map<string, Person>(); // ek email = ek jon
@@ -58,13 +60,16 @@ export async function mailView(): Promise<MailView> {
       sentAt: past?.sent_at?.toISOString() ?? null, off: !!past?.off_at,
     });
   }
-  return { people: [...people.values()], hasKey: !!key, ...(key ? await quota(key) : { credits: null, problem: null }) };
+  return { people: [...people.values()], hasKey: !!key, ...room, ...(key ? await quota(key) : { credits: null, problem: null }) };
 }
 
 export async function sendTest(to: string, subject: string, text: string): Promise<Send> {
   const key = await getSetting("brevoKey");
   if (!key) return { error: "সেটিংসে Brevo API key দিন" };
+  const id = randomUUID(), full = await reserve(id, 1);
+  if (full) return { error: full };
   const result = await brevo(key, "/smtp/email", { sender, to: [{ email: to }], subject: `[Test] ${subject}`, ...mailBody(text, `${env.appUrl}/mail-off`) });
+  if (!result.ok && result.sure) await release(id);
   return result.ok ? { sent: 1 } : { error: `Brevo: ${result.reason}` };
 }
 
@@ -89,6 +94,17 @@ export async function sendMail(ids: string[], subject: string, text: string, aga
     returning email`;
   if (!claimed.length) return { error: "সিলেক্ট করা সবাইকে আগেই পাঠানো হয়েছে, অথবা তারা ইমেইল বন্ধ করেছেন" };
 
+  // Kichu na gele ager obosthay ferot
+  const undo = () => {
+    const old = new Map(before.map((b) => [b.email, b.sent_at?.toISOString() ?? null]));
+    return db().$executeRaw`update academy.mail_log m set sent_at = v.at::timestamptz
+      from unnest(${claimed.map((c) => c.email)}::text[], ${claimed.map((c) => old.get(c.email) ?? null)}::text[]) as v(email, at)
+      where m.email = v.email and m.batch = ${batch}::uuid`;
+  };
+  let full: string | null;
+  try { full = await reserve(batch, claimed.length); } catch (error) { await undo(); throw error; }
+  if (full) { await undo(); return { error: full }; }
+
   const result = await brevo(key, "/smtp/email", {
     sender, subject, ...mailBody(text, "{{params.off}}"),
     headers: { idempotencyKey: batch },
@@ -101,11 +117,8 @@ export async function sendMail(ids: string[], subject: string, text: string, aga
   console.error("[mail]", result.reason);
   if (!result.sure) return { sent: claimed.length, warning: `Brevo থেকে নিশ্চিত উত্তর আসেনি (${result.reason})। আবার পাঠানোর আগে Brevo → Transactional → Logs দেখুন` };
 
-  // Brevo ney nai, tai ager obosthay ferot
-  const old = new Map(before.map((b) => [b.email, b.sent_at?.toISOString() ?? null]));
-  await db().$executeRaw`update academy.mail_log m set sent_at = v.at::timestamptz
-    from unnest(${claimed.map((c) => c.email)}::text[], ${claimed.map((c) => old.get(c.email) ?? null)}::text[]) as v(email, at)
-    where m.email = v.email and m.batch = ${batch}::uuid`;
+  await undo(); // Brevo ney nai
+  await release(batch);
   return { error: `Brevo: ${result.reason}` };
 }
 

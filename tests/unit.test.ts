@@ -5,6 +5,7 @@ import { checkPass, createPass, decrypt, encrypt, leadEventId, mailOffLead, mail
 import { defaultContent } from "../lib/default-content.ts";
 import { lastGood } from "../lib/last-good.ts";
 import { csvCell, leadSchema, normalizePhone } from "../lib/lead.ts";
+import { room } from "../lib/mail-room.ts";
 import { mailBody } from "../lib/mail-text.ts";
 import { matchData } from "../lib/match.ts";
 import { clickId, leadEvent, sendToMeta } from "../lib/meta.ts";
@@ -123,6 +124,13 @@ test("email: lekha nirapod, button ar bondho korar link thik", () => {
   assert.equal(mailOffLead(token, "s"), "42");
   assert.equal(mailOffLead(token.replace("42.", "43."), "s"), null);
   assert.equal(mailOffLead(undefined, "s"), null);
+});
+
+test("email shima: 24 ghontay 300", () => {
+  assert.deepEqual(room([], []), { left: 300, nextAt: null });
+  assert.equal(room([{ id: "a", at: 1000, n: 120 }], [1000, 1001]).left, 180);
+  assert.deepEqual(room([{ id: "a", at: 5000, n: 299 }, { id: "b", at: 9000, n: 1 }], []), { left: 0, nextAt: 5000 + 86_400_000 });
+  assert.equal(room([], Array(301).fill(7)).left, 0);
 });
 
 test("CSV formula cholbe na", () => {
