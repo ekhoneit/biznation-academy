@@ -45,6 +45,17 @@ export function Settings({ initial, notify, onSaved }: { initial: SettingsView; 
     } catch (error) { notify(message(error), true); }
     setBusy(false);
   }
+  async function saveBrevo(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const field = event.currentTarget.elements.namedItem("brevoKey") as HTMLInputElement;
+    setBusy(true);
+    try {
+      setView(await api<SettingsView>("settings", { method: "PUT", json: { brevoKey: field.value.trim() } }));
+      field.value = "";
+      notify("সেভ হয়েছে");
+    } catch (error) { notify(message(error), true); }
+    setBusy(false);
+  }
   const ready = view.pixelId && view.hasToken;
   const box = "flex flex-col gap-4 rounded-2xl border border-line bg-page-card p-5";
   return (
@@ -71,6 +82,13 @@ export function Settings({ initial, notify, onSaved }: { initial: SettingsView; 
           </form>
         )}
       </section>
+      <form onSubmit={saveBrevo} className={box}>
+        <h2 className="font-heading text-[20px]">ইমেইল (Brevo)</h2>
+        <p className={`font-semibold ${view.hasBrevo ? "text-soft" : "text-alert"}`}>{view.hasBrevo ? "✓ API key সেভ করা আছে" : "API key দেওয়া হয়নি"}</p>
+        <label className="text-[15px]">Brevo API key<input className="field mt-1" name="brevoKey" type="password" autoComplete="new-password" placeholder={view.hasBrevo ? "বদলাতে চাইলে নতুনটা দিন" : "xkeysib-..."} required /></label>
+        <p className="text-[15px] text-muted">ইমেইল যাবে info@biznationbd.com থেকে। Brevo-তে biznationbd.com ডোমেইন ভেরিফাই করা থাকতে হবে।</p>
+        <button className="main-btn self-start" disabled={busy}>সেভ করুন</button>
+      </form>
     </div>
   );
 }

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { conform, blank, hasText } from "../lib/conform.ts";
-import { checkPass, createPass, decrypt, encrypt, leadEventId, passLead } from "../lib/crypto.ts";
+import { checkPass, createPass, decrypt, encrypt, leadEventId, mailOffLead, mailOffToken, passLead } from "../lib/crypto.ts";
 import { defaultContent } from "../lib/default-content.ts";
 import { lastGood } from "../lib/last-good.ts";
 import { csvCell, leadSchema, normalizePhone } from "../lib/lead.ts";
+import { mailBody } from "../lib/mail-text.ts";
 import { matchData } from "../lib/match.ts";
 import { clickId, leadEvent, sendToMeta } from "../lib/meta.ts";
 import { extraLeft, split } from "../lib/timer.ts";
@@ -109,6 +110,19 @@ test("WhatsApp export: ke group-e ache", () => {
   assert.equal(readExport("[12/26/26, 3:50:12 PM] My Group: \u200e+880 1700-000001 joined using this group's invite link").joined[0].at, "2026-12-26T09:50:00.000Z");
   const at = "2026-12-26T10:00:00.000Z", t = Date.parse(at);
   assert.deepEqual(likely(at, [{ n: 1, times: [t - 25 * 60_000] }, { n: 2, times: [t - 60_000] }, { n: 3, times: [t + 30_000] }, { n: 4, times: [t + 90_000] }]).map((l) => l.n), [3, 2]);
+});
+
+test("email: lekha nirapod, button ar bondho korar link thik", () => {
+  const { htmlContent, textContent } = mailBody("**Hi** <b>x</b>\nhttps://a.b/?x=1&y=2 dekhun\n\nhttps://chat.whatsapp.com/Abc", "{{params.off}}");
+  assert.match(htmlContent, /<strong>Hi<\/strong> &#60;b&#62;x/);
+  assert.match(htmlContent, /href="https:\/\/a\.b\/\?x=1&#38;y=2"/);
+  assert.match(htmlContent, /background:#0b7a3b[^>]*>WhatsApp/);
+  assert.match(htmlContent, /href="\{\{params\.off\}\}"/);
+  assert.match(textContent, /^Hi <b>x/);
+  const token = mailOffToken(42n, "s");
+  assert.equal(mailOffLead(token, "s"), "42");
+  assert.equal(mailOffLead(token.replace("42.", "43."), "s"), null);
+  assert.equal(mailOffLead(undefined, "s"), null);
 });
 
 test("CSV formula cholbe na", () => {

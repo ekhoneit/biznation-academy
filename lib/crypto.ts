@@ -44,3 +44,14 @@ export function passLead(pass: string | undefined, secret: string, now = Date.no
   const id = pass?.split(".")[1] ?? "";
   return checkPass(pass, secret, now) && /^\d{1,18}$/.test(id) ? id : null;
 }
+
+const offMac = (id: string, secret: string) => createHmac("sha256", derive(secret, "mail-off")).update(id).digest("base64url");
+
+/** Email-er nicher "bondho korun" link: id bodlale onno karo mail bondho kora jay na. */
+export const mailOffToken = (leadId: bigint | string, secret: string) => `${leadId}.${offMac(String(leadId), secret)}`;
+
+export function mailOffLead(token: string | undefined, secret: string): string | null {
+  const [id = "", mark = ""] = token?.split(".") ?? [];
+  const given = Buffer.from(mark), expected = Buffer.from(offMac(id, secret));
+  return /^\d{1,18}$/.test(id) && given.length === expected.length && timingSafeEqual(given, expected) ? id : null;
+}

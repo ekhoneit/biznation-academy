@@ -12,6 +12,7 @@ export const settingsSchema = z.object({
   // Khali = pixel bondho
   pixelId: z.string().trim().regex(/^(\d{8,20})?$/, "Pixel ID-te sudhu number hobe"),
   capiToken: z.string().trim().regex(/^([\w|.-]{40,1000})?$/, "Access Token thik nai, abar copy korun"),
+  brevoKey: z.string().trim().max(300).regex(/^(xkeysib-[\w-]{20,})?$/, "Brevo API key thik nai. xkeysib- diye shuru hoy (SMTP key na)"),
 }).partial().strict();
 
 export type SettingName = keyof z.infer<typeof settingsSchema>;
@@ -70,7 +71,7 @@ export async function pixelId(): Promise<string> {
 
 /** Token kokhono browser-e pathano hoy na, sudhu ache kina. */
 export async function settingsView() {
-  const [whatsappUrl, pixel, token] = await Promise.all([getSetting("whatsappUrl"), getSetting("pixelId"), getSetting("capiToken")]);
-  return { whatsappUrl: whatsappUrl ?? "", pixelId: pixel ?? "", hasToken: !!token };
+  const [whatsappUrl, pixel, token, brevo] = await Promise.all([getSetting("whatsappUrl"), getSetting("pixelId"), getSetting("capiToken"), getSetting("brevoKey")]);
+  return { whatsappUrl: whatsappUrl ?? "", pixelId: pixel ?? "", hasToken: !!token, hasBrevo: !!brevo };
 }
 export type SettingsView = Awaited<ReturnType<typeof settingsView>>;

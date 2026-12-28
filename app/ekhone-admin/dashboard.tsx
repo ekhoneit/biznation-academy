@@ -6,10 +6,11 @@ import type { LeadPage } from "@/lib/leads";
 import type { SettingsView } from "@/lib/settings";
 import { Editor } from "./editor";
 import { Leads } from "./leads";
+import { Mail } from "./mail";
 import { Security } from "./security";
 import { Settings } from "./settings";
 
-const tabs = { leads: "Leads", content: "পেজ এডিট", settings: "সেটিংস", security: "নিরাপত্তা" };
+const tabs = { leads: "Leads", mail: "ইমেইল", content: "পেজ এডিট", settings: "সেটিংস", security: "নিরাপত্তা" };
 export type Notify = (text: string, bad?: boolean) => void;
 
 export function Dashboard(props: {
@@ -43,6 +44,7 @@ export function Dashboard(props: {
       </nav>
       {/* Tab bodlaleo unsaved lekha jeno na haray, tai shob mounted thake */}
       <div hidden={tab !== "leads"}><Leads initial={props.leads} groupUrl={props.settings.whatsappUrl} notify={notify} active={tab === "leads"} /></div>
+      <div hidden={tab !== "mail"}><Mail groupUrl={props.settings.whatsappUrl} email={props.email} active={tab === "mail"} notify={notify} /></div>
       <div hidden={tab !== "content"}><Editor initial={props.content} initialVersion={props.version} notify={notify} /></div>
       <div hidden={tab !== "settings"}><Settings initial={props.settings} notify={notify} onSaved={() => setHasLink(true)} /></div>
       <div hidden={tab !== "security"}><Security email={props.email} enabled={props.twoFactor} notify={notify} /></div>

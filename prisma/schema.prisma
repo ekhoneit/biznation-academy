@@ -46,6 +46,16 @@ model Lead {
   @@schema("academy")
 }
 
+model MailLog {
+  email   String    @id
+  sent_at DateTime? @db.Timestamptz
+  batch   String?   @db.Uuid
+  off_at  DateTime? @db.Timestamptz
+
+  @@map("mail_log")
+  @@schema("academy")
+}
+
 model User {
   id               String      @id
   name             String

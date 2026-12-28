@@ -28,7 +28,7 @@ export function proxy(request: NextRequest) {
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", csp);
   const path = request.nextUrl.pathname;
-  if (path.startsWith("/ekhone-admin") || path.startsWith("/api") || path.startsWith("/join")) {
+  if (path.startsWith("/ekhone-admin") || path.startsWith("/api") || path.startsWith("/join") || path.startsWith("/mail-off")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
     response.headers.set("Cache-Control", "private, no-store");
   }
