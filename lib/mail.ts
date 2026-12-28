@@ -10,7 +10,7 @@ const API = "https://api.brevo.com/v3";
 const sender = { email: "info@biznationbd.com", name: "Biznation Academy" };
 
 export type Person = { id: string; name: string; email: string; joined: boolean; clicked: boolean; sentAt: string | null; off: boolean };
-export type MailView = { people: Person[]; hasKey: boolean; credits: number | null; problem: string | null };
+export type MailView = { people: Person[]; hasKey: boolean; credits: number | null; problem: string | null; noQuota?: boolean };
 type Send = { sent: number; warning?: string } | { error: string };
 
 /** `sure: false` = gese kina jana jay nai (network kete geche) */
@@ -31,8 +31,10 @@ async function brevo(key: string, path: string, payload?: unknown): Promise<{ ok
 }
 
 /** Free plan-e aj ar koyta mail baki. Onno plan-e ba na jana gele null. */
-async function quota(key: string): Promise<{ credits: number | null; problem: string | null }> {
+async function quota(key: string): Promise<{ credits: number | null; problem: string | null; noQuota?: boolean }> {
   const result = await brevo(key, "/account");
+  // Shimito permission-er key: baki koyta jana jay na, kintu mail pathano jay
+  if (!result.ok && result.sure && /not authorized for resource/i.test(result.reason)) return { credits: null, problem: null, noQuota: true };
   if (!result.ok) return { credits: null, problem: result.reason };
   const plans = Array.isArray(result.data.plan) ? (result.data.plan as { type?: string; credits?: number }[]) : [];
   const free = plans.find((p) => p.type === "free");

@@ -97,6 +97,7 @@ export function Mail({ groupUrl, email, active, notify }: { groupUrl: string; em
           <input className="field max-w-[100px]" type="number" min={1} max={MAX} aria-label="কত জন" value={count} onChange={(e) => setCount(e.target.value)} />
           <button className="small-btn" onClick={() => setPicked(new Set(free.slice(0, Math.max(0, Math.min(limit, Math.trunc(Number(count)) || 0))).map((p) => p.id)))}>জন সিলেক্ট করুন</button>
           <button className="small-btn" disabled={!chosen.length} onClick={() => setPicked(new Set())}>সব বাদ দিন</button>
+          {view.noQuota && <span className="text-[15px] text-muted">আজ কয়টি বাকি তা এই API key দিয়ে দেখা যায় না। Free plan-এ দিনে ৩০০টি।</span>}
           {view.credits !== null && <span className="text-[15px] text-muted">Brevo-তে আজ বাকি: {view.credits}টি</span>}
         </div>
         {shown.length === 0 ? <p className="rounded-xl border border-line bg-page p-6 text-center text-muted">কেউ নেই</p> : (
